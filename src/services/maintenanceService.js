@@ -90,6 +90,7 @@ export const setMaintenanceCategoryActive = (categoryKey, isActive) =>
 export const createMaintenanceLocation = (payload) => apiClient.post(`${BASE}/admin/locations`, payload).then(unwrap);
 export const updateMaintenanceLocation = (id, payload) => apiClient.put(`${BASE}/admin/locations/${id}`, payload).then(unwrap);
 export const updateMaintenanceRoutingRule = (id, payload) => apiClient.put(`${BASE}/admin/routing-rules/${id}`, payload).then(unwrap);
+export const updateMaintenanceStaffPhone = (id, phone) => apiClient.put(`${BASE}/admin/staff/${id}/phone`, { phone }).then(unwrap);
 export const addMaintenanceHoliday = (payload) => apiClient.post(`${BASE}/admin/holidays`, payload).then(unwrap);
 export const removeMaintenanceHoliday = (date) => apiClient.delete(`${BASE}/admin/holidays/${date}`);
 

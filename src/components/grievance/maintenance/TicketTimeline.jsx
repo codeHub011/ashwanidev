@@ -37,6 +37,8 @@ const TicketTimeline = ({ ticketId, events, simple = false }) => {
       {shownEvents.map((event) => {
         const details = Object.entries(event.details || {})
           .filter(([key]) => !HIDDEN_DETAILS.has(key))
+          // Progress % is no longer tracked, so it isn't shown on the inspection step.
+          .filter(([key]) => !(event.action === 'inspection_submitted' && key === 'progress_percent'))
           .map(([key, value]) => [DETAIL_LABELS[key] || key, formatDetailValue(key, value)])
           .filter(([, value]) => value !== null);
 

@@ -7,6 +7,7 @@ import {
   createMaintenanceLocation,
   updateMaintenanceLocation,
   updateMaintenanceRoutingRule,
+  updateMaintenanceStaffPhone,
   addMaintenanceHoliday,
   removeMaintenanceHoliday,
   getApiErrorMessage,
@@ -31,6 +32,37 @@ const Toggle = ({ checked, onChange, disabled }) => (
     <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${checked ? 'translate-x-6' : 'translate-x-1'}`} />
   </button>
 );
+
+// JE / vendor mobile number: shown on tickets so the complainant can call them.
+const StaffPhoneEditor = ({ member, disabled, onSave }) => {
+  const [phone, setPhone] = useState(member.phone || '');
+  const changed = phone.trim() !== (member.phone || '');
+  return (
+    <form
+      className="flex min-w-[220px] items-center gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (changed) onSave(phone.trim());
+      }}
+    >
+      <input
+        type="tel"
+        value={phone}
+        onChange={(e) => setPhone(e.target.value)}
+        placeholder="Mobile number"
+        maxLength={20}
+        className={`${inputClass} py-1.5`}
+      />
+      <button
+        type="submit"
+        disabled={disabled || !changed}
+        className="shrink-0 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-40"
+      >
+        Save
+      </button>
+    </form>
+  );
+};
 
 const describeRule = (rule, categoryLabels, issueLabels) => {
   const parts = [];
@@ -301,6 +333,7 @@ const MaintenanceAdminConfig = () => {
                 <th className="px-3 py-2">Role</th>
                 <th className="px-3 py-2">Trade</th>
                 <th className="px-3 py-2">Login (username / email)</th>
+                <th className="px-3 py-2">Mobile</th>
                 <th className="px-3 py-2">Status</th>
               </tr>
             </thead>
@@ -318,6 +351,18 @@ const MaintenanceAdminConfig = () => {
                   <td className="px-3 py-2 text-slate-600">
                     {member.username}
                     <span className="block text-xs">{member.email}</span>
+                  </td>
+                  <td className="px-3 py-2">
+                    {member.role === 'vendor' || member.role === 'je' ? (
+                      <StaffPhoneEditor
+                        key={`${member.id}-${member.phone || ''}`}
+                        member={member}
+                        disabled={busy}
+                        onSave={(phone) => run(() => updateMaintenanceStaffPhone(member.id, phone), phone ? 'Mobile number saved' : 'Mobile number removed')}
+                      />
+                    ) : (
+                      <span className="text-slate-400">—</span>
+                    )}
                   </td>
                   <td className="px-3 py-2">{member.is_active && member.profile_active ? 'Active' : 'Inactive'}</td>
                 </tr>

@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Loader2, Search, Eye, RefreshCw, CalendarDays } from 'lucide-react';
-import { listMaintenanceTickets, getApiErrorMessage } from '../../../services/maintenanceService';
+import { listMaintenanceTickets, getMaintenanceMeta, getApiErrorMessage } from '../../../services/maintenanceService';
 import StageBadge, { SeverityBadge } from './StageBadge';
 import TicketDetailModal from './TicketDetailModal';
 import { formatDate, formatDateTime, inputClass, todayInIst } from './maintenanceMeta';
@@ -31,6 +31,10 @@ const DATE_MODES = [
 const TicketWorkspace = ({
   tabs,
   activeTab: controlledTab,
+  onTabChange,
+  // Show only these tab pills (others stay reachable via activeTab, e.g. from stats cards).
+  visibleTabKeys,
+  locationFilter = false,
   hideTabs = false,
   columns = {},
   refreshKey = 0,
@@ -60,6 +64,22 @@ const TicketWorkspace = ({
     setPage(1);
     onDateFilterChange?.({ date: dateParam, month: monthParam });
   }, [dateParam, monthParam, onDateFilterChange]);
+  // Optional location filter (admin): category (School / Residence / Others) and, for schools, one school.
+  const [locationCategories, setLocationCategories] = useState([]);
+  const [locationCategory, setLocationCategory] = useState('');
+  const [locationId, setLocationId] = useState('');
+  useEffect(() => {
+    if (!locationFilter) return;
+    getMaintenanceMeta()
+      .then((meta) => setLocationCategories(meta?.categories || []))
+      .catch(() => setLocationCategories([]));
+  }, [locationFilter]);
+  const schoolLocations = locationCategories.find((category) => category.category_key === 'school')?.locations || [];
+  const chooseLocationCategory = (key) => {
+    setLocationCategory(key);
+    setLocationId('');
+    setPage(1);
+  };
   const [data, setData] = useState({ items: [], pagination: { total: 0, pages: 1 } });
   const [loading, setLoading] = useState(true);
   const [openTicketId, setOpenTicketId] = useState(null);
@@ -73,8 +93,12 @@ const TicketWorkspace = ({
   const listDate = todayOnly ? todayInIst() : dateParam;
   const listMonth = todayOnly ? undefined : monthParam;
 
+  // Spinner only when the view changes; a background refresh of the same view updates the rows in place.
+  const viewKey = [stageParam, flagParam, query, listDate, listMonth, locationCategory, locationId, page].join('|');
+  const shownViewRef = useRef(null);
+
   const load = useCallback(async () => {
-    setLoading(true);
+    if (shownViewRef.current !== viewKey) setLoading(true);
     try {
       setData(await listMaintenanceTickets({
         stage: stageParam,
@@ -82,15 +106,18 @@ const TicketWorkspace = ({
         search: query || undefined,
         date: listDate,
         month: listMonth,
+        location_category: locationCategory || undefined,
+        location_id: locationId || undefined,
         page,
         limit: PAGE_SIZE,
       }));
+      shownViewRef.current = viewKey;
     } catch (error) {
       toast.error(getApiErrorMessage(error, 'Could not load tickets'));
     } finally {
       setLoading(false);
     }
-  }, [stageParam, flagParam, query, listDate, listMonth, page]);
+  }, [stageParam, flagParam, query, listDate, listMonth, locationCategory, locationId, page, viewKey]);
 
   useEffect(() => {
     load();
@@ -110,11 +137,11 @@ const TicketWorkspace = ({
           <h3 className="text-sm font-semibold text-slate-800">{tab.label}</h3>
         ) : (
           <div className="flex flex-wrap gap-1.5">
-            {tabs.map((item) => (
+            {tabs.filter((item) => !visibleTabKeys || visibleTabKeys.includes(item.key)).map((item) => (
               <button
                 key={item.key}
                 type="button"
-                onClick={() => setInternalTab(item.key)}
+                onClick={() => (onTabChange ? onTabChange(item.key) : setInternalTab(item.key))}
                 className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                   item.key === activeTab ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
@@ -122,6 +149,36 @@ const TicketWorkspace = ({
                 {item.label}
               </button>
             ))}
+            {/* Location tabs (admin): click again to remove; Schools also offers one school. */}
+            {locationFilter && locationCategories.length > 0 && (
+              <>
+                <span className="mx-1 hidden w-px self-stretch bg-slate-200 sm:block" aria-hidden="true" />
+                {locationCategories.map((category) => (
+                  <button
+                    key={category.category_key}
+                    type="button"
+                    onClick={() => chooseLocationCategory(locationCategory === category.category_key ? '' : category.category_key)}
+                    className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                      locationCategory === category.category_key ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    {category.category_key === 'school' ? 'Schools' : category.label}
+                  </button>
+                ))}
+                {locationCategory === 'school' && schoolLocations.length > 0 && (
+                  <select
+                    value={locationId}
+                    onChange={(e) => { setLocationId(e.target.value); setPage(1); }}
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 outline-none focus:border-slate-700 focus:ring-1 focus:ring-slate-700"
+                  >
+                    <option value="">All schools</option>
+                    {schoolLocations.map((location) => (
+                      <option key={location.id} value={location.id}>{location.label}</option>
+                    ))}
+                  </select>
+                )}
+              </>
+            )}
           </div>
         )}
         <form

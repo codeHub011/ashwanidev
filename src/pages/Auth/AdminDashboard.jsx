@@ -450,7 +450,7 @@ const tabs = [
   { id: "emailSystem", label: "Email System", icon: Mail },
   { id: "subscribers", label: "Subscribers", icon: Users },
   { id: "analytics", label: "Analytics", icon: BarChart3 },
-  { id: "grievances", label: "Grievance Management", icon: MessageSquareWarning },
+  { id: "grievances", label: "Online Maintenance", icon: MessageSquareWarning },
   // { id: "semester-registrations", label: "Semester Registrations", icon: ClipboardList }, // hidden until semester registration ships
 ];
 
