@@ -156,7 +156,18 @@ const TicketDetailModal = ({ ticketId, onClose, onChanged }) => {
 
               <Section title="Work status">
                 <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <Field label="Responsible JE">{ticket.assigned_je_name || 'Not assigned yet'}</Field>
+                  <Field label="Responsible JE">
+                    {ticket.assigned_je_name || 'Not assigned yet'}
+                    {ticket.assigned_je_phone && (
+                      <a
+                        href={`tel:${String(ticket.assigned_je_phone).replace(/[^\d+]/g, '')}`}
+                        className="mt-0.5 flex w-fit items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800"
+                      >
+                        <Phone className="h-3.5 w-3.5" />
+                        {ticket.assigned_je_phone}
+                      </a>
+                    )}
+                  </Field>
                   <Field label="Vendor">
                     {ticket.assigned_vendor_name || 'Not assigned yet'}
                     {ticket.assigned_vendor_company && <span className="block text-xs text-slate-500">{ticket.assigned_vendor_company}</span>}

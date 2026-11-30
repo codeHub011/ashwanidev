@@ -82,7 +82,7 @@ const GrievanceAdminTab = () => {
         ))}
       </div>
 
-      {subTab === 'maintenance' && <MaintenanceOverview />}
+      {subTab === 'maintenance' && <MaintenanceOverview clickableCards locationFilter />}
       {subTab === 'maintenance-settings' && <MaintenanceAdminConfig />}
     </div>
   );
