@@ -123,6 +123,8 @@ const MaintenanceOverview = ({ title, subtitle, accentClass = 'bg-slate-900', ac
         // Admin: the status tabs are the stats cards above, so only "All Complaints" stays here.
         visibleTabKeys={clickableCards && !activeTab ? ['all'] : undefined}
         locationFilter={locationFilter}
+        showJobCard={clickableCards && !activeTab}
+        showExcel={clickableCards && !activeTab}
         hideTabs={Boolean(activeTab)}
         columns={{ je: true }}
         refreshKey={refreshKey}

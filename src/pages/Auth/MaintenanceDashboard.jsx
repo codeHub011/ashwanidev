@@ -55,6 +55,7 @@ const JE_TABS = [
 ];
 
 const VENDOR_TABS = [
+  { key: "today", label: "Today's Complaints", icon: CalendarCheck, today: true, actionStages: ["assigned_to_vendor"] },
   { key: "visit", label: "Site Visit Pending", icon: Truck, stages: ["assigned_to_vendor"], action: true, description: "Visit the location within 2 working days and submit your inspection report." },
   { key: "work", label: "Work in Progress", icon: Hammer, stages: ["work_in_progress", "delayed"], action: true, description: "Update progress regularly and mark the work completed when done." },
   { key: "waiting", label: "Waiting for JE", icon: Hourglass, stages: ["inspection_submitted", "work_completed"] },
@@ -120,7 +121,14 @@ const MaintenanceDashboard = () => {
   const [notificationTicket, setNotificationTicket] = useState(null);
   // JE sidebar: complaints submitted today (count + stages), shown on the Today tab.
   const [todayStats, setTodayStats] = useState(null);
-  const todayCount = todayStats ? todayStats.total ?? 0 : null;
+  // Completed / closed / rejected complaints no longer count as today's pending work.
+  const todayCount = todayStats
+    ? Math.max(
+        (todayStats.total ?? 0) -
+          ["work_completed", "closed", "rejected"].reduce((sum, stage) => sum + Number(todayStats.by_stage?.[stage] || 0), 0),
+        0
+      )
+    : null;
   // All-time counts per stage, for the red "work pending" dots on the sidebar tabs.
   const [pendingStats, setPendingStats] = useState(null);
   // Day / month chosen in the ticket list; the stats cards follow it.
@@ -137,7 +145,7 @@ const MaintenanceDashboard = () => {
   }, [role, refreshKey, date, month]);
 
   useEffect(() => {
-    if (role !== "je") return;
+    if (role !== "je" && role !== "vendor") return;
     getMaintenanceStats({ date: todayInIst() })
       .then(setTodayStats)
       .catch(() => {});
@@ -224,7 +232,7 @@ const MaintenanceDashboard = () => {
               {navTabs.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab?.key === tab.key;
-                const count = role === "je" && tab.today ? todayCount : null;
+                const count = (role === "je" || role === "vendor") && tab.today ? todayCount : null;
                 const pending = hasPendingWork(tab);
                 return (
                   <button
@@ -290,6 +298,8 @@ const MaintenanceDashboard = () => {
               activeTab={activeTab.key}
               hideTabs
               columns={role === "senior_officer" ? { je: true } : undefined}
+              showJobCard={role === "je" || role === "vendor"}
+              showExcel={role === "je" || role === "vendor"}
               refreshKey={refreshKey}
               onChanged={refresh}
               onDateFilterChange={setDateFilter}

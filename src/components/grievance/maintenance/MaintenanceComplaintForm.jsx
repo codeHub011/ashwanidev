@@ -33,6 +33,8 @@ const EMPTY_FORM = {
   description: '',
   severity_level: '',
   submitter_contact: '',
+  preferred_slot_1: '',
+  preferred_slot_2: '',
 };
 
 const countWords = (text) => text.trim().split(/\s+/).filter(Boolean).length;
@@ -122,10 +124,13 @@ const MaintenanceComplaintForm = ({ onSubmitted }) => {
     if (!form.exact_location.trim()) return toast.error('Please enter the exact location');
     if (!form.issue_type) return toast.error('Please select the issue type');
     if (!form.severity_level) return toast.error('Please select the severity level');
-    if (!form.description.trim()) return toast.error('Please describe the problem');
-    if (wordCount > MAX_WORDS) return toast.error(`Description must be ${MAX_WORDS} words or less`);
-    if (!form.submitter_contact.trim()) return toast.error('Please enter your contact number');
-    if (!/^[0-9+\-\s]{7,15}$/.test(form.submitter_contact.trim())) return toast.error('Please enter a valid contact number');
+    if (!form.description.trim()) return toast.error('Please write your complaint in short');
+    if (wordCount > MAX_WORDS) return toast.error(`Complaint must be ${MAX_WORDS} words or less`);
+    if (!form.submitter_contact.trim()) return toast.error('Please enter your mobile number');
+    if (!/^[0-9+\-\s]{7,15}$/.test(form.submitter_contact.trim())) return toast.error('Please enter a valid mobile number');
+    if (!form.preferred_slot_1) return toast.error('Please select time slot 1');
+    if (!form.preferred_slot_2) return toast.error('Please select time slot 2');
+    if (form.preferred_slot_1 === form.preferred_slot_2) return toast.error('Time slot 1 and time slot 2 must be different');
 
     setSubmitting(true);
     try {
@@ -248,7 +253,7 @@ const MaintenanceComplaintForm = ({ onSubmitted }) => {
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <StepLabel>Description</StepLabel>
+          <StepLabel>Complaint (in short)</StepLabel>
           <span className={`text-xs ${wordCount > MAX_WORDS ? 'font-semibold text-rose-600' : 'text-slate-500'}`}>
             {wordCount} / {MAX_WORDS} words
           </span>
@@ -257,14 +262,14 @@ const MaintenanceComplaintForm = ({ onSubmitted }) => {
           rows={4}
           value={form.description}
           onChange={(e) => setField('description', e.target.value)}
-          placeholder="Describe the problem"
+          placeholder="Write your complaint in short"
           className={`${inputClass} resize-none`}
         />
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <StepLabel>Contact number for site visit</StepLabel>
+          <StepLabel>Mobile No.</StepLabel>
           <input
             value={form.submitter_contact}
             onChange={(e) => setField('submitter_contact', e.target.value)}
@@ -283,6 +288,28 @@ const MaintenanceComplaintForm = ({ onSubmitted }) => {
             ))}
           </select>
         </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {[
+          ['preferred_slot_1', 'Time slot 1'],
+          ['preferred_slot_2', 'Time slot 2'],
+        ].map(([name, label]) => {
+          const other = name === 'preferred_slot_1' ? form.preferred_slot_2 : form.preferred_slot_1;
+          return (
+            <div key={name}>
+              <StepLabel>{label}</StepLabel>
+              <select value={form[name]} onChange={(e) => setField(name, e.target.value)} className={inputClass}>
+                <option value="">Select time slot…</option>
+                {(meta.time_slots || [])
+                  .filter((slot) => slot.key !== other)
+                  .map((slot) => (
+                    <option key={slot.key} value={slot.key}>{slot.label}</option>
+                  ))}
+              </select>
+            </div>
+          );
+        })}
       </div>
 
       <div>

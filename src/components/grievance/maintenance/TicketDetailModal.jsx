@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Loader2, Paperclip, X, AlertTriangle, Clock, Phone } from 'lucide-react';
+import { Loader2, Paperclip, X, AlertTriangle, Phone } from 'lucide-react';
 import { getMaintenanceTicket, openMaintenanceAttachment, fetchMaintenanceAttachment, getApiErrorMessage } from '../../../services/maintenanceService';
 import StageBadge, { SeverityBadge } from './StageBadge';
 import TicketTimeline from './TicketTimeline';
 import TicketActions from './TicketActions';
+import JobCardPaymentForm from './JobCardPaymentForm';
 import { STAGE_META, DECISION_LABELS, formatDate, formatDateTime, isSiteVisitOverdue } from './maintenanceMeta';
 
 const Field = ({ label, children }) => (
@@ -13,6 +14,17 @@ const Field = ({ label, children }) => (
     <dd className="mt-0.5 text-sm text-slate-900">{children || '—'}</dd>
   </div>
 );
+
+// '09:30-12:30' -> '9:30 AM – 12:30 PM'
+const slotLabel = (key) => {
+  const toLabel = (time) => {
+    const [h, m] = String(time).split(':').map(Number);
+    if (Number.isNaN(h)) return time;
+    return `${h % 12 || 12}:${String(m || 0).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+  };
+  const [from, to] = String(key || '').split('-');
+  return to ? `${toLabel(from)} – ${toLabel(to)}` : key;
+};
 
 const Section = ({ title, children }) => (
   <section className="rounded-xl border border-slate-200 bg-white p-4">
@@ -132,6 +144,12 @@ const TicketDetailModal = ({ ticketId, onClose, onChanged }) => {
                     {ticket.submitter_email && <span className="block text-xs text-slate-500">{ticket.submitter_email}</span>}
                   </Field>
                   <Field label="Submitted on">{formatDateTime(ticket.created_at)}</Field>
+                  {(ticket.preferred_slot_1 || ticket.preferred_slot_2) && (
+                    <Field label="Preferred visit time">
+                      {ticket.preferred_slot_1 && <span className="block">Slot 1: {slotLabel(ticket.preferred_slot_1)}</span>}
+                      {ticket.preferred_slot_2 && <span className="block">Slot 2: {slotLabel(ticket.preferred_slot_2)}</span>}
+                    </Field>
+                  )}
                 </dl>
                 <div className="mt-4">
                   <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Description</p>
@@ -237,15 +255,21 @@ const TicketDetailModal = ({ ticketId, onClose, onChanged }) => {
                 </Section>
               )}
 
-              {ticket.stage === 'work_completed' && !ticket.submitter_feedback_at && detail.viewer !== 'owner' && (
-                <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0" />
-                  Waiting for the complainant's feedback. The ticket can be closed only after the complainant confirms the work.
+              {ticket.stage === 'rejected' && (
+                <div className="rounded-xl border border-slate-300 bg-slate-100 p-3 text-sm text-slate-800">
+                  <p className="font-semibold">This complaint was rejected by the JE.</p>
+                  {ticket.admin_remark && <p className="mt-1 whitespace-pre-line">Reason: {ticket.admin_remark}</p>}
                 </div>
               )}
 
+              {detail.viewer === 'vendor' && ['work_completed', 'closed'].includes(ticket.stage) && (
+                <Section title="Job card — payment details">
+                  <JobCardPaymentForm key={`${ticket.ticket_id}-${ticket.updated_at}`} ticket={ticket} onSaved={handleUpdated} />
+                </Section>
+              )}
+
               {detail.allowed_actions?.length > 0 && (
-                <Section title={detail.viewer === 'owner' ? 'Your feedback' : 'Take action'}>
+                <Section title="Take action">
                   <TicketActions ticket={ticket} allowedActions={detail.allowed_actions} onUpdated={handleUpdated} />
                 </Section>
               )}
