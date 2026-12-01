@@ -8,7 +8,7 @@ import { EVENT_LABELS, ROLE_LABELS, DETAIL_LABELS, formatDateTime, formatDetailV
 const HIDDEN_DETAILS = new Set(['vendor_id', 'je_id', 'previous_je_id', 'inspection_report']);
 
 const dotColor = (action) => {
-  if (action === 'escalated' || action === 'site_visit_missed' || action === 'marked_delayed') return 'bg-rose-500';
+  if (action === 'escalated' || action === 'site_visit_missed' || action === 'marked_delayed' || action === 'complaint_rejected') return 'bg-rose-500';
   if (action === 'resolved_and_closed') return 'bg-emerald-500';
   if (action === 'rework_requested') return 'bg-orange-500';
   return 'bg-emerald-500';
@@ -30,13 +30,16 @@ const TicketTimeline = ({ ticketId, events, simple = false }) => {
 
   // Closed tickets end with a green "completed" point; open ones pulse on the latest step.
   const isCompleted = shownEvents.some((event) => event.action === 'resolved_and_closed');
-  const currentEventId = isCompleted ? null : shownEvents[shownEvents.length - 1].id;
+  const isRejected = shownEvents.some((event) => event.action === 'complaint_rejected');
+  const currentEventId = isCompleted || isRejected ? null : shownEvents[shownEvents.length - 1].id;
 
   return (
     <ol className="relative space-y-5 border-l-2 border-emerald-500 pl-5">
       {shownEvents.map((event) => {
         const details = Object.entries(event.details || {})
           .filter(([key]) => !HIDDEN_DETAILS.has(key))
+          // Progress % is no longer tracked, so it isn't shown on the inspection step.
+          .filter(([key]) => !(event.action === 'inspection_submitted' && key === 'progress_percent'))
           .map(([key, value]) => [DETAIL_LABELS[key] || key, formatDetailValue(key, value)])
           .filter(([, value]) => value !== null);
 
@@ -80,14 +83,19 @@ const TicketTimeline = ({ ticketId, events, simple = false }) => {
               </dl>
             )}
             {event.has_attachment && (
-              <button
-                type="button"
-                onClick={() => openFile(event.id)}
-                className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-800"
-              >
-                <Paperclip className="h-3.5 w-3.5" />
-                {event.attachment_name || 'View attachment'}
-              </button>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                {[event.attachment_name, ...(event.extra_attachment_names || [])].map((name, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => openFile(index === 0 ? event.id : `${event.id}-${index + 1}`)}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-800"
+                  >
+                    <Paperclip className="h-3.5 w-3.5" />
+                    {name || 'View attachment'}
+                  </button>
+                ))}
+              </div>
             )}
           </li>
         );

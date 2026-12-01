@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Eye } from 'lucide-react';
 import { getMaintenanceStats, getApiErrorMessage } from '../../../services/maintenanceService';
@@ -12,8 +12,27 @@ import { OVERVIEW_TABS } from './maintenanceMeta';
  * gets "Assign JE" inside the ticket modal. The maintenance portal passes
  * `activeTab` from its sidebar, which hides the in-list tab row.
  */
-const MaintenanceOverview = ({ title, subtitle, accentClass = 'bg-slate-900', activeTab }) => {
+// Stats card -> list tab it opens (admin overview).
+const CARD_TABS = {
+  total: 'all',
+  open: 'open',
+  in_progress: 'progress',
+  escalated: 'escalated',
+  delayed: 'delayed',
+  site_visit_overdue: 'overdue',
+  resolved: 'resolved',
+};
+
+const MaintenanceOverview = ({ title, subtitle, accentClass = 'bg-slate-900', activeTab, clickableCards = false, locationFilter = false }) => {
   const [stats, setStats] = useState(null);
+  // List tab chosen here when the parent doesn't drive it (cards and tab pills stay in sync).
+  const [overviewTab, setOverviewTab] = useState(OVERVIEW_TABS[0].key);
+  const listRef = useRef(null);
+  const openCardTab = (cardKey) => {
+    setOverviewTab(CARD_TABS[cardKey] || 'all');
+    listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const activeCard = Object.keys(CARD_TABS).find((key) => CARD_TABS[key] === overviewTab);
   const [refreshKey, setRefreshKey] = useState(0);
   // Day / month chosen in the ticket list; the stats cards and JE table follow it.
   const [dateFilter, setDateFilter] = useState({});
@@ -31,6 +50,21 @@ const MaintenanceOverview = ({ title, subtitle, accentClass = 'bg-slate-900', ac
     loadStats();
   }, [loadStats, refreshKey]);
 
+  // Admin: new complaints appear without a manual reload — refresh every minute
+  // and whenever the admin comes back to this browser tab.
+  useEffect(() => {
+    if (!clickableCards) return undefined;
+    const refresh = () => {
+      if (document.visibilityState === 'visible') setRefreshKey((key) => key + 1);
+    };
+    const timer = setInterval(refresh, 60000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [clickableCards]);
+
   return (
     <div className="space-y-6">
       {title && (
@@ -43,7 +77,11 @@ const MaintenanceOverview = ({ title, subtitle, accentClass = 'bg-slate-900', ac
         </div>
       )}
 
-      <MaintenanceStatsCards stats={stats} />
+      <MaintenanceStatsCards
+        stats={stats}
+        onCardClick={clickableCards && !activeTab ? openCardTab : undefined}
+        activeKey={clickableCards && !activeTab ? activeCard : undefined}
+      />
 
       {stats?.by_je?.length > 0 && (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -77,9 +115,16 @@ const MaintenanceOverview = ({ title, subtitle, accentClass = 'bg-slate-900', ac
         </div>
       )}
 
+      <div ref={listRef} className="scroll-mt-4">
       <TicketWorkspace
         tabs={OVERVIEW_TABS}
-        activeTab={activeTab}
+        activeTab={activeTab ?? (clickableCards ? overviewTab : undefined)}
+        onTabChange={clickableCards && !activeTab ? setOverviewTab : undefined}
+        // Admin: the status tabs are the stats cards above, so only "All Complaints" stays here.
+        visibleTabKeys={clickableCards && !activeTab ? ['all'] : undefined}
+        locationFilter={locationFilter}
+        showJobCard={clickableCards && !activeTab}
+        showExcel={clickableCards && !activeTab}
         hideTabs={Boolean(activeTab)}
         columns={{ je: true }}
         refreshKey={refreshKey}
@@ -87,6 +132,7 @@ const MaintenanceOverview = ({ title, subtitle, accentClass = 'bg-slate-900', ac
         onDateFilterChange={setDateFilter}
         emptyText="No complaints in this view."
       />
+      </div>
     </div>
   );
 };

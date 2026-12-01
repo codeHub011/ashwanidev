@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Loader2, Upload, X, ChevronDown, Star } from 'lucide-react';
+import { Loader2, Upload, X, ChevronDown } from 'lucide-react';
 import {
   performMaintenanceAction,
   listMaintenanceVendors,
@@ -37,7 +37,7 @@ const ACTION_FORMS = {
     fields: [
       { name: 'work_completed', type: 'checkbox', label: 'Work completed during this inspection visit' },
       { name: 'inspection_report', type: 'textarea', label: 'Inspection report', required: true },
-      { name: 'estimated_completion_date', type: 'date', label: 'Estimated completion date', required: true, showWhen: { work_completed: '' } },
+      { name: 'estimated_completion_date', type: 'date', label: 'Expected completion date', required: true, showWhen: { work_completed: '' } },
     ],
   },
   approve_timeline: {
@@ -57,36 +57,36 @@ const ACTION_FORMS = {
     attachment: true,
     fields: [{ name: 'remarks', type: 'textarea', label: 'Completion remarks', required: true }],
   },
-  submit_feedback: {
-    title: 'Give your feedback on the work',
-    hint: 'The vendor has reported the work as completed. Please check it — the JE will close the complaint only after your feedback.',
-    button: 'Submit Feedback',
-    tone: 'primary',
-    attachment: true,
-    attachmentWhen: { satisfied: 'no' },
-    attachmentLabel: 'Photo of the pending work (optional)',
-    fields: [
-      { name: 'satisfied', type: 'satisfaction', label: 'Has the problem been resolved?', required: true },
-      { name: 'rating', type: 'rating', label: 'Rate the work', required: true },
-      { name: 'remarks', type: 'textarea', label: 'Comments', requiredWhen: { satisfied: 'no' } },
-    ],
-  },
+  // JE verifies the finished work: "Satisfactory" closes the ticket, "Other" sends it back to the vendor (request_rework).
   mark_resolved: {
-    title: 'Work satisfactory — resolve & close',
-    hint: 'Notifies the faculty member and closes the ticket.',
-    button: 'Mark Resolved & Close',
-    tone: 'success',
-    fields: [{ name: 'remarks', type: 'textarea', label: 'Closing remarks (optional)' }],
-  },
-  request_rework: {
-    title: 'Work not satisfactory — request rework',
-    button: 'Request Rework',
-    tone: 'warning',
-    attachment: true,
+    title: 'Verify work & close ticket',
+    hint: 'Check the completed work. If it is satisfactory, close the ticket. Otherwise choose "Other", write your remark and the work goes back to the vendor.',
     fields: [
-      { name: 'remarks', type: 'textarea', label: 'What needs to be fixed', required: true },
-      { name: 'approved_completion_date', type: 'date', label: 'Revised completion date', defaultFrom: 'approved_completion_date' },
+      {
+        name: 'verification',
+        type: 'choice',
+        label: 'Work verification',
+        required: true,
+        options: [
+          { value: 'satisfactory', label: 'Satisfactory — work completed', active: 'border-emerald-500 bg-emerald-50 text-emerald-800' },
+          { value: 'other', label: 'Other — send back to vendor', active: 'border-rose-500 bg-rose-50 text-rose-800' },
+        ],
+      },
+      { name: 'remarks', type: 'textarea', label: 'Remarks', requiredWhen: { verification: 'other' } },
+      { name: 'approved_completion_date', type: 'date', label: 'Revised completion date', defaultFrom: 'approved_completion_date', showWhen: { verification: 'other' } },
     ],
+    attachment: true,
+    attachmentWhen: { verification: 'other' },
+    actionFor: (values) => (values.verification === 'other' ? 'request_rework' : 'mark_resolved'),
+    buttonFor: (values) => (values.verification === 'other' ? 'Send Back to Vendor' : 'Mark Resolved & Close'),
+    toneFor: (values) => (values.verification === 'other' ? 'warning' : 'success'),
+  },
+  reject_complaint: {
+    title: 'Reject complaint',
+    hint: 'Use this if the complaint is wrong or invalid. The complainant is informed by email with your reason.',
+    button: 'Reject Complaint',
+    tone: 'danger',
+    fields: [{ name: 'remarks', type: 'textarea', label: 'Reason for rejection', required: true }],
   },
   revise_timeline: {
     title: 'Approve revised timeline',
@@ -139,10 +139,7 @@ const isRequired = (field, values) =>
   Boolean(field.required) ||
   Boolean(field.requiredWhen && Object.entries(field.requiredWhen).every(([key, value]) => values[key] === value));
 
-const SATISFACTION_OPTIONS = [
-  { value: 'yes', label: 'Yes, resolved', active: 'border-emerald-500 bg-emerald-50 text-emerald-800' },
-  { value: 'no', label: 'No, still pending', active: 'border-rose-500 bg-rose-50 text-rose-800' },
-];
+const MAX_FILES = 2;
 
 const buildInitialValues = (form, ticket) =>
   Object.fromEntries(
@@ -156,7 +153,7 @@ const buildInitialValues = (form, ticket) =>
 
 const ActionForm = ({ actionName, form, ticket, staffOptions, onDone }) => {
   const [values, setValues] = useState(() => buildInitialValues(form, ticket));
-  const [file, setFile] = useState(null);
+  const [files, setFiles] = useState([]);
   const [submitting, setSubmitting] = useState(false);
 
   const setValue = (name, value) => setValues((prev) => ({ ...prev, [name]: value }));
@@ -171,11 +168,12 @@ const ActionForm = ({ actionName, form, ticket, staffOptions, onDone }) => {
     }
 
     const payload = Object.fromEntries(visibleFields.map((field) => [field.name, values[field.name]]));
-    // Send the file only while its upload box is shown (e.g. feedback photo only when "No").
-    const sendFile = form.attachment && isVisible({ showWhen: form.attachmentWhen }, values) ? file : null;
+    // Send the files only while their upload box is shown (e.g. only when sending work back).
+    const sendFiles = form.attachment && isVisible({ showWhen: form.attachmentWhen }, values) ? files : [];
+    const runAction = form.actionFor ? form.actionFor(values) : actionName;
     setSubmitting(true);
     try {
-      const detail = await performMaintenanceAction(ticket.ticket_id, actionName, payload, sendFile);
+      const detail = await performMaintenanceAction(ticket.ticket_id, runAction, payload, sendFiles);
       toast.success(`${form.title} — done`);
       onDone(detail);
     } catch (error) {
@@ -225,29 +223,10 @@ const ActionForm = ({ actionName, form, ticket, staffOptions, onDone }) => {
           </select>
         );
       }
-      case 'rating':
-        return (
-          <div className="flex items-center gap-1" role="radiogroup" aria-label={field.label}>
-            {[1, 2, 3, 4, 5].map((star) => (
-              <button
-                key={star}
-                type="button"
-                role="radio"
-                aria-checked={Number(value) === star}
-                aria-label={`${star} out of 5`}
-                onClick={() => setValue(field.name, String(star))}
-                className="rounded p-0.5 transition hover:scale-110"
-              >
-                <Star className={`h-7 w-7 ${Number(value) >= star ? 'fill-amber-400 text-amber-400' : 'text-slate-300'}`} />
-              </button>
-            ))}
-            {value && <span className="ml-2 text-sm text-slate-600">{value} / 5</span>}
-          </div>
-        );
-      case 'satisfaction':
+      case 'choice':
         return (
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {SATISFACTION_OPTIONS.map((option) => (
+            {field.options.map((option) => (
               <button
                 key={option.value}
                 type="button"
@@ -299,33 +278,41 @@ const ActionForm = ({ actionName, form, ticket, staffOptions, onDone }) => {
 
       {form.attachment && isVisible({ showWhen: form.attachmentWhen }, values) && (
         <div>
-          <span className="mb-1.5 block text-sm font-medium text-slate-700">{form.attachmentLabel || 'Photo / supporting file (optional)'}</span>
+          <span className="mb-1.5 block text-sm font-medium text-slate-700">
+            {form.attachmentLabel || `Photos / supporting files (optional, up to ${MAX_FILES})`}
+          </span>
           <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex cursor-pointer items-center rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-              <Upload className="mr-2 h-4 w-4" />
-              Choose file
-              <input
-                type="file"
-                className="hidden"
-                accept=".jpg,.jpeg,.png,.webp,.pdf"
-                onChange={(e) => {
-                  const selected = e.target.files?.[0];
-                  if (selected && selected.size > 8 * 1024 * 1024) {
-                    toast.error('File must be 8 MB or smaller');
-                    return;
-                  }
-                  setFile(selected || null);
-                }}
-              />
-            </label>
-            {file && (
-              <span className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-600">
-                <span className="max-w-[180px] truncate">{file.name}</span>
-                <button type="button" onClick={() => setFile(null)} className="text-slate-400 hover:text-slate-600">
+            {files.length < MAX_FILES && (
+              <label className="inline-flex cursor-pointer items-center rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                <Upload className="mr-2 h-4 w-4" />
+                Choose file
+                <input
+                  type="file"
+                  className="hidden"
+                  multiple
+                  accept=".jpg,.jpeg,.png,.webp,.pdf"
+                  onChange={(e) => {
+                    const selected = Array.from(e.target.files || []);
+                    e.target.value = '';
+                    if (selected.some((item) => item.size > 8 * 1024 * 1024)) {
+                      toast.error('Each file must be 8 MB or smaller');
+                      return;
+                    }
+                    const room = MAX_FILES - files.length;
+                    if (selected.length > room) toast.error(`You can attach up to ${MAX_FILES} files`);
+                    setFiles((prev) => [...prev, ...selected.slice(0, room)]);
+                  }}
+                />
+              </label>
+            )}
+            {files.map((item, index) => (
+              <span key={`${item.name}-${index}`} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-600">
+                <span className="max-w-[180px] truncate">{item.name}</span>
+                <button type="button" onClick={() => setFiles((prev) => prev.filter((_, i) => i !== index))} className="text-slate-400 hover:text-slate-600">
                   <X className="h-4 w-4" />
                 </button>
               </span>
-            )}
+            ))}
           </div>
         </div>
       )}
@@ -333,10 +320,10 @@ const ActionForm = ({ actionName, form, ticket, staffOptions, onDone }) => {
       <button
         type="submit"
         disabled={submitting}
-        className={`inline-flex items-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition disabled:opacity-50 ${TONE_CLASSES[form.tone || 'default']}`}
+        className={`inline-flex items-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition disabled:opacity-50 ${TONE_CLASSES[(form.toneFor ? form.toneFor(values) : form.tone) || 'default']}`}
       >
         {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-        {form.button}
+        {form.buttonFor ? form.buttonFor(values) : form.button}
       </button>
     </form>
   );

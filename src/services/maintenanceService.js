@@ -9,7 +9,8 @@ const toFormData = (fields, file) => {
   Object.entries(fields).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== '') formData.append(key, value);
   });
-  if (file) formData.append('attachment', file);
+  // One file or an array (workflow steps take up to 2).
+  (Array.isArray(file) ? file : [file]).filter(Boolean).forEach((item) => formData.append('attachment', item));
   return formData;
 };
 
@@ -40,6 +41,9 @@ export const listMaintenanceTickets = (params) =>
 // params: optional { date: 'YYYY-MM-DD' } or { month: 'YYYY-MM' } (submission date)
 export const getMaintenanceStats = (params) => apiClient.get(`${BASE}/stats`, { params }).then(unwrap);
 
+// Vendor: job card "Payment Details" rows ({ description, no, quantity }).
+export const saveMaintenanceJobCard = (ticketId, items) =>
+  apiClient.put(`${BASE}/tickets/${encodeURIComponent(ticketId)}/job-card`, { items }).then(unwrap);
 export const getMaintenanceTicket = (ticketId) => apiClient.get(`${BASE}/tickets/${encodeURIComponent(ticketId)}`).then(unwrap);
 
 export const performMaintenanceAction = (ticketId, action, fields, file) =>
@@ -90,6 +94,7 @@ export const setMaintenanceCategoryActive = (categoryKey, isActive) =>
 export const createMaintenanceLocation = (payload) => apiClient.post(`${BASE}/admin/locations`, payload).then(unwrap);
 export const updateMaintenanceLocation = (id, payload) => apiClient.put(`${BASE}/admin/locations/${id}`, payload).then(unwrap);
 export const updateMaintenanceRoutingRule = (id, payload) => apiClient.put(`${BASE}/admin/routing-rules/${id}`, payload).then(unwrap);
+export const updateMaintenanceStaffPhone = (id, phone) => apiClient.put(`${BASE}/admin/staff/${id}/phone`, { phone }).then(unwrap);
 export const addMaintenanceHoliday = (payload) => apiClient.post(`${BASE}/admin/holidays`, payload).then(unwrap);
 export const removeMaintenanceHoliday = (date) => apiClient.delete(`${BASE}/admin/holidays/${date}`);
 

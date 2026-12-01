@@ -8,6 +8,16 @@ export const STAGE_META = {
   work_completed: { label: 'Completed – Awaiting Verification', className: 'bg-teal-100 text-teal-700' },
   escalated: { label: 'Escalated', className: 'bg-rose-100 text-rose-700' },
   closed: { label: 'Resolved & Closed', className: 'bg-emerald-100 text-emerald-700' },
+  rejected: { label: 'Rejected by JE', className: 'bg-slate-200 text-slate-700' },
+};
+
+// Whole-row colour in ticket lists: closed green, in progress yellow, escalated red.
+const IN_PROGRESS_STAGES = ['assigned_to_vendor', 'inspection_submitted', 'work_in_progress', 'delayed', 'work_completed'];
+export const stageRowClass = (stage) => {
+  if (stage === 'closed') return 'bg-emerald-50 hover:bg-emerald-100';
+  if (stage === 'escalated') return 'bg-rose-50 hover:bg-rose-100';
+  if (IN_PROGRESS_STAGES.includes(stage)) return 'bg-amber-50 hover:bg-amber-100';
+  return 'bg-white hover:bg-slate-50';
 };
 
 export const SEVERITY_META = {
@@ -33,6 +43,7 @@ export const EVENT_LABELS = {
   rework_requested: 'Rework requested by JE',
   feedback_submitted: 'Feedback given by complainant',
   resolved_and_closed: 'Verified, resolved & closed',
+  complaint_rejected: 'Complaint rejected by JE',
   escalated: 'Escalated to senior officers',
   escalation_decided: 'Senior officer decision recorded',
 };
@@ -73,6 +84,7 @@ export const DETAIL_LABELS = {
   issue_type: 'Issue type',
   rating: 'Rating',
   satisfied: 'Problem resolved',
+  verification: 'Verification',
 };
 
 const IST = 'Asia/Kolkata';

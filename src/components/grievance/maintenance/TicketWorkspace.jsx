@@ -1,10 +1,12 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Loader2, Search, Eye, RefreshCw, CalendarDays } from 'lucide-react';
-import { listMaintenanceTickets, getApiErrorMessage } from '../../../services/maintenanceService';
+import { Loader2, Search, Eye, RefreshCw, CalendarDays, FileDown, FileSpreadsheet } from 'lucide-react';
+import { listMaintenanceTickets, getMaintenanceMeta, getApiErrorMessage } from '../../../services/maintenanceService';
 import StageBadge, { SeverityBadge } from './StageBadge';
 import TicketDetailModal from './TicketDetailModal';
-import { formatDate, formatDateTime, inputClass, todayInIst } from './maintenanceMeta';
+import { downloadJobCard } from './jobCard';
+import { downloadTicketsExcel } from './excelExport';
+import { formatDate, formatDateTime, inputClass, todayInIst, stageRowClass } from './maintenanceMeta';
 
 const PAGE_SIZE = 15;
 
@@ -31,6 +33,14 @@ const DATE_MODES = [
 const TicketWorkspace = ({
   tabs,
   activeTab: controlledTab,
+  onTabChange,
+  // Adds a "Job Card" download button next to Open (JE, vendor, admin).
+  showJobCard = false,
+  // Adds a "Download Excel" button: every ticket of the current tab + filters (JE, vendor, admin).
+  showExcel = false,
+  // Show only these tab pills (others stay reachable via activeTab, e.g. from stats cards).
+  visibleTabKeys,
+  locationFilter = false,
   hideTabs = false,
   columns = {},
   refreshKey = 0,
@@ -60,6 +70,22 @@ const TicketWorkspace = ({
     setPage(1);
     onDateFilterChange?.({ date: dateParam, month: monthParam });
   }, [dateParam, monthParam, onDateFilterChange]);
+  // Optional location filter (admin): category (School / Residence / Others) and, for schools, one school.
+  const [locationCategories, setLocationCategories] = useState([]);
+  const [locationCategory, setLocationCategory] = useState('');
+  const [locationId, setLocationId] = useState('');
+  useEffect(() => {
+    if (!locationFilter) return;
+    getMaintenanceMeta()
+      .then((meta) => setLocationCategories(meta?.categories || []))
+      .catch(() => setLocationCategories([]));
+  }, [locationFilter]);
+  const schoolLocations = locationCategories.find((category) => category.category_key === 'school')?.locations || [];
+  const chooseLocationCategory = (key) => {
+    setLocationCategory(key);
+    setLocationId('');
+    setPage(1);
+  };
   const [data, setData] = useState({ items: [], pagination: { total: 0, pages: 1 } });
   const [loading, setLoading] = useState(true);
   const [openTicketId, setOpenTicketId] = useState(null);
@@ -73,8 +99,12 @@ const TicketWorkspace = ({
   const listDate = todayOnly ? todayInIst() : dateParam;
   const listMonth = todayOnly ? undefined : monthParam;
 
+  // Spinner only when the view changes; a background refresh of the same view updates the rows in place.
+  const viewKey = [stageParam, flagParam, query, listDate, listMonth, locationCategory, locationId, page].join('|');
+  const shownViewRef = useRef(null);
+
   const load = useCallback(async () => {
-    setLoading(true);
+    if (shownViewRef.current !== viewKey) setLoading(true);
     try {
       setData(await listMaintenanceTickets({
         stage: stageParam,
@@ -82,19 +112,54 @@ const TicketWorkspace = ({
         search: query || undefined,
         date: listDate,
         month: listMonth,
+        location_category: locationCategory || undefined,
+        location_id: locationId || undefined,
         page,
         limit: PAGE_SIZE,
       }));
+      shownViewRef.current = viewKey;
     } catch (error) {
       toast.error(getApiErrorMessage(error, 'Could not load tickets'));
     } finally {
       setLoading(false);
     }
-  }, [stageParam, flagParam, query, listDate, listMonth, page]);
+  }, [stageParam, flagParam, query, listDate, listMonth, locationCategory, locationId, page, viewKey]);
 
   useEffect(() => {
     load();
   }, [load, refreshKey]);
+
+  const [exporting, setExporting] = useState(false);
+  const exportExcel = async () => {
+    setExporting(true);
+    try {
+      const filters = {
+        stage: stageParam,
+        flag: flagParam,
+        search: query || undefined,
+        date: listDate,
+        month: listMonth,
+        location_category: locationCategory || undefined,
+        location_id: locationId || undefined,
+        limit: 100,
+      };
+      const all = [];
+      for (let next = 1, pages = 1; next <= pages; next++) {
+        const result = await listMaintenanceTickets({ ...filters, page: next });
+        all.push(...(result.items || []));
+        pages = result.pagination?.pages || 1;
+      }
+      if (!all.length) {
+        toast.error('No tickets to download');
+        return;
+      }
+      downloadTicketsExcel(all, `maintenance-tickets-${tab.key}-${todayInIst()}`);
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Could not download the Excel file'));
+    } finally {
+      setExporting(false);
+    }
+  };
 
   const handleChanged = () => {
     load();
@@ -110,11 +175,11 @@ const TicketWorkspace = ({
           <h3 className="text-sm font-semibold text-slate-800">{tab.label}</h3>
         ) : (
           <div className="flex flex-wrap gap-1.5">
-            {tabs.map((item) => (
+            {tabs.filter((item) => !visibleTabKeys || visibleTabKeys.includes(item.key)).map((item) => (
               <button
                 key={item.key}
                 type="button"
-                onClick={() => setInternalTab(item.key)}
+                onClick={() => (onTabChange ? onTabChange(item.key) : setInternalTab(item.key))}
                 className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                   item.key === activeTab ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
@@ -122,6 +187,36 @@ const TicketWorkspace = ({
                 {item.label}
               </button>
             ))}
+            {/* Location tabs (admin): click again to remove; Schools also offers one school. */}
+            {locationFilter && locationCategories.length > 0 && (
+              <>
+                <span className="mx-1 hidden w-px self-stretch bg-slate-200 sm:block" aria-hidden="true" />
+                {locationCategories.map((category) => (
+                  <button
+                    key={category.category_key}
+                    type="button"
+                    onClick={() => chooseLocationCategory(locationCategory === category.category_key ? '' : category.category_key)}
+                    className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                      locationCategory === category.category_key ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    {category.category_key === 'school' ? 'Schools' : category.label}
+                  </button>
+                ))}
+                {locationCategory === 'school' && schoolLocations.length > 0 && (
+                  <select
+                    value={locationId}
+                    onChange={(e) => { setLocationId(e.target.value); setPage(1); }}
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 outline-none focus:border-slate-700 focus:ring-1 focus:ring-slate-700"
+                  >
+                    <option value="">All schools</option>
+                    {schoolLocations.map((location) => (
+                      <option key={location.id} value={location.id}>{location.label}</option>
+                    ))}
+                  </select>
+                )}
+              </>
+            )}
           </div>
         )}
         <form
@@ -140,6 +235,18 @@ const TicketWorkspace = ({
           <button type="button" onClick={load} className="rounded-xl border border-slate-300 px-3 text-slate-600 hover:bg-slate-50" title="Refresh">
             <RefreshCw className="h-4 w-4" />
           </button>
+          {showExcel && (
+            <button
+              type="button"
+              onClick={exportExcel}
+              disabled={exporting}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-emerald-600 px-3 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+              title="Download these tickets in Excel"
+            >
+              {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileSpreadsheet className="h-4 w-4" />}
+              Download Excel
+            </button>
+          )}
         </form>
       </div>
 
@@ -200,7 +307,7 @@ const TicketWorkspace = ({
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
               {data.items.map((ticket) => (
-                <tr key={ticket.ticket_id} className="align-top transition hover:bg-slate-50">
+                <tr key={ticket.ticket_id} className={`align-top transition ${stageRowClass(ticket.stage)}`}>
                   <td className="whitespace-nowrap px-4 py-3">
                     <p className="text-sm font-semibold text-slate-900">#{ticket.ticket_id}</p>
                     <div className="mt-1"><SeverityBadge level={ticket.severity_level} /></div>
@@ -235,6 +342,17 @@ const TicketWorkspace = ({
                       <Eye className="h-4 w-4" />
                       Open
                     </button>
+                    {showJobCard && (
+                      <button
+                        type="button"
+                        onClick={() => downloadJobCard(ticket)}
+                        className="ml-2 inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-3 py-1.5 text-sm font-medium text-emerald-700 hover:bg-emerald-100"
+                        title="Download job card"
+                      >
+                        <FileDown className="h-4 w-4" />
+                        Job Card
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}
