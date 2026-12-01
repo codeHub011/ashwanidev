@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Loader2, Eye } from 'lucide-react';
+import { Loader2, Eye, FileDown } from 'lucide-react';
 import { getMyMaintenanceTickets, getApiErrorMessage } from '../../../services/maintenanceService';
 import StageBadge, { SeverityBadge } from './StageBadge';
 import TicketDetailModal from './TicketDetailModal';
-import { formatDate, formatDateTime } from './maintenanceMeta';
+import { downloadJobCard } from './jobCard';
+import { formatDate, formatDateTime, stageRowClass } from './maintenanceMeta';
 
 const summarize = (tickets) =>
   tickets.reduce(
@@ -12,7 +13,7 @@ const summarize = (tickets) =>
       acc.total += 1;
       if (ticket.stage === 'closed') acc.resolved += 1;
       else if (ticket.stage === 'escalated') acc.escalated += 1;
-      else acc.pending += 1;
+      else if (ticket.stage !== 'rejected') acc.pending += 1;
       return acc;
     },
     { total: 0, pending: 0, escalated: 0, resolved: 0 }
@@ -93,7 +94,7 @@ const MyMaintenanceTickets = ({ refreshKey = 0, openTicketId, onOpenTicket }) =>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {tickets.map((ticket) => (
-                <tr key={ticket.ticket_id} className="align-top hover:bg-slate-50">
+                <tr key={ticket.ticket_id} className={`align-top ${stageRowClass(ticket.stage)}`}>
                   <td className="whitespace-nowrap px-4 py-3">
                     <p className="text-sm font-semibold text-slate-900">#{ticket.ticket_id}</p>
                     <div className="mt-1"><SeverityBadge level={ticket.severity_level} /></div>
@@ -105,15 +106,6 @@ const MyMaintenanceTickets = ({ refreshKey = 0, openTicketId, onOpenTicket }) =>
                   </td>
                   <td className="px-4 py-3">
                     <StageBadge stage={ticket.stage} />
-                    {ticket.stage === 'work_completed' && !ticket.submitter_feedback_at && (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedId(ticket.ticket_id)}
-                        className="mt-1 block text-xs font-semibold text-blue-600 hover:text-blue-800"
-                      >
-                        Feedback pending — give feedback
-                      </button>
-                    )}
                     {ticket.assigned_je_name && <p className="mt-1 text-xs text-slate-500">JE: {ticket.assigned_je_name}</p>}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-sm text-slate-700">{formatDate(ticket.approved_completion_date)}</td>
@@ -126,6 +118,15 @@ const MyMaintenanceTickets = ({ refreshKey = 0, openTicketId, onOpenTicket }) =>
                     >
                       <Eye className="h-4 w-4" />
                       Track
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => downloadJobCard(ticket)}
+                      className="ml-3 inline-flex items-center gap-1 text-sm font-medium text-emerald-700 hover:text-emerald-900"
+                      title="Download job card"
+                    >
+                      <FileDown className="h-4 w-4" />
+                      Job Card
                     </button>
                   </td>
                 </tr>

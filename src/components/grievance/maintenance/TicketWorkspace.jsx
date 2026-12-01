@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Loader2, Search, Eye, RefreshCw, CalendarDays } from 'lucide-react';
+import { Loader2, Search, Eye, RefreshCw, CalendarDays, FileDown, FileSpreadsheet } from 'lucide-react';
 import { listMaintenanceTickets, getMaintenanceMeta, getApiErrorMessage } from '../../../services/maintenanceService';
 import StageBadge, { SeverityBadge } from './StageBadge';
 import TicketDetailModal from './TicketDetailModal';
-import { formatDate, formatDateTime, inputClass, todayInIst } from './maintenanceMeta';
+import { downloadJobCard } from './jobCard';
+import { downloadTicketsExcel } from './excelExport';
+import { formatDate, formatDateTime, inputClass, todayInIst, stageRowClass } from './maintenanceMeta';
 
 const PAGE_SIZE = 15;
 
@@ -32,6 +34,10 @@ const TicketWorkspace = ({
   tabs,
   activeTab: controlledTab,
   onTabChange,
+  // Adds a "Job Card" download button next to Open (JE, vendor, admin).
+  showJobCard = false,
+  // Adds a "Download Excel" button: every ticket of the current tab + filters (JE, vendor, admin).
+  showExcel = false,
   // Show only these tab pills (others stay reachable via activeTab, e.g. from stats cards).
   visibleTabKeys,
   locationFilter = false,
@@ -123,6 +129,38 @@ const TicketWorkspace = ({
     load();
   }, [load, refreshKey]);
 
+  const [exporting, setExporting] = useState(false);
+  const exportExcel = async () => {
+    setExporting(true);
+    try {
+      const filters = {
+        stage: stageParam,
+        flag: flagParam,
+        search: query || undefined,
+        date: listDate,
+        month: listMonth,
+        location_category: locationCategory || undefined,
+        location_id: locationId || undefined,
+        limit: 100,
+      };
+      const all = [];
+      for (let next = 1, pages = 1; next <= pages; next++) {
+        const result = await listMaintenanceTickets({ ...filters, page: next });
+        all.push(...(result.items || []));
+        pages = result.pagination?.pages || 1;
+      }
+      if (!all.length) {
+        toast.error('No tickets to download');
+        return;
+      }
+      downloadTicketsExcel(all, `maintenance-tickets-${tab.key}-${todayInIst()}`);
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Could not download the Excel file'));
+    } finally {
+      setExporting(false);
+    }
+  };
+
   const handleChanged = () => {
     load();
     onChanged?.();
@@ -197,6 +235,18 @@ const TicketWorkspace = ({
           <button type="button" onClick={load} className="rounded-xl border border-slate-300 px-3 text-slate-600 hover:bg-slate-50" title="Refresh">
             <RefreshCw className="h-4 w-4" />
           </button>
+          {showExcel && (
+            <button
+              type="button"
+              onClick={exportExcel}
+              disabled={exporting}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-emerald-600 px-3 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+              title="Download these tickets in Excel"
+            >
+              {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileSpreadsheet className="h-4 w-4" />}
+              Download Excel
+            </button>
+          )}
         </form>
       </div>
 
@@ -257,7 +307,7 @@ const TicketWorkspace = ({
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
               {data.items.map((ticket) => (
-                <tr key={ticket.ticket_id} className="align-top transition hover:bg-slate-50">
+                <tr key={ticket.ticket_id} className={`align-top transition ${stageRowClass(ticket.stage)}`}>
                   <td className="whitespace-nowrap px-4 py-3">
                     <p className="text-sm font-semibold text-slate-900">#{ticket.ticket_id}</p>
                     <div className="mt-1"><SeverityBadge level={ticket.severity_level} /></div>
@@ -292,6 +342,17 @@ const TicketWorkspace = ({
                       <Eye className="h-4 w-4" />
                       Open
                     </button>
+                    {showJobCard && (
+                      <button
+                        type="button"
+                        onClick={() => downloadJobCard(ticket)}
+                        className="ml-2 inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-3 py-1.5 text-sm font-medium text-emerald-700 hover:bg-emerald-100"
+                        title="Download job card"
+                      >
+                        <FileDown className="h-4 w-4" />
+                        Job Card
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}
