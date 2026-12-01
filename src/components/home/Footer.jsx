@@ -33,7 +33,7 @@ const FOOTER_LINK_GROUPS = [
       { name: "Examination", path: "https://exams.gbu.ac.in/", isExternal: true },
       { name: "Time Table", path: TIMETABLE_URL, isExternal: true },
       { name: "Library", path: "https://library.gbu.ac.in/", isExternal: true },
-      { name: "Hostels", path: "https://hostels.gbu.ac.in/", isExternal: true },
+      { name: "Hostels", path: "/campus-life/hostels" },
     ],
   },
   {

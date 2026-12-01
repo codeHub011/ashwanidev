@@ -41,9 +41,9 @@ const CAMPUS_LIFE_HUB_ITEMS = [
     title: "Student Accommodation",
     subtitle: "Single-Occupancy Hostels & Mess",
     image: "/assets/clubs/hostel.jpg",
-    link: "/campus-life/hostel-facilities",
+    link: "/campus-life/hostels",
     icon: Bed,
-    badge: "18+ Hostels",
+    badge: "18 Hostels",
     color: "from-teal-600 to-emerald-600"
   },
   {

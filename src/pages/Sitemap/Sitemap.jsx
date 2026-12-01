@@ -139,8 +139,9 @@ const sitemapAbout = [
     icon: Heart,
     children: [
       { title: "Campus Overview", path: "/campus-life/hero" },
-      { title: "Hostel Facilities & Dining", path: "/campus-life/hostel-facilities" },
-      { title: "Hostel Details", path: "https://hostels.gbu.ac.in/" },
+      { title: "Hostels", path: "/campus-life/hostels" },
+      { title: "Hostel Rules (Do's & Don'ts)", path: "/campus-life/hostels/rules" },
+      { title: "Hostel Contact Directory", path: "/campus-life/hostels/contact" },
       { title: "Library", path: "/campus-life/library" },
       { title: "Sports & Cultural Activities", path: "/campus-life/sports-fitness" },
       { title: "Clubs & Societies", path: "/campus-life/clubs-societies" },

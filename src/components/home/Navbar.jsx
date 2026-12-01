@@ -82,7 +82,7 @@ const NAVIGATION_CONFIG = [
     baseRoute: "/campus-life",
     items: [
       { slug: "hero", label: "Overview" },
-      { slug: "https://hostels.gbu.ac.in/", label: "Hostels", isExternal: true },
+      { slug: "hostels", label: "Hostels" },
       { slug: "library", label: "Library" },
       { slug: "sports-fitness", label: "Sports" },
       { slug: "clubs-societies", label: "Clubs and Societies" },

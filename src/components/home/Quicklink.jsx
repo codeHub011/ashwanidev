@@ -86,8 +86,7 @@ const defaultQuickLinks = [
     iconName: "school",
     color: "from-teal-500 to-emerald-500",
     iconColor: "#14b8a6",
-    link: "https://hostels.gbu.ac.in/",
-    external: true,
+    link: "/campus-life/hostels",
   },
 ];
 
