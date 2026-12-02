@@ -35,8 +35,8 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HOD, Environmental Sciences",
-    image: "https://faculty.gbu.ac.in/uploads/photos/comingsoonimg.jpg",
-    name: "Dr. Bhaswati Banerjee",
+    image: "/assets/Faculty/SOVS-F0021.jpg",
+    name: "Dr. Asha Pandey",
     designation: "Head of Department",
     messageParagraphs: [
       "Greetings!",
@@ -46,9 +46,9 @@ export const departmentLayoutData = {
       "We invite you to join us in our commitment to environmental sustainability.",
     ],
     contact: {
-      name: "Dr. Bhaswati Banerjee",
+      name: "Dr. Asha Pandey",
       designation: "Head of Department - Environmental Sciences",
-      email: "bhaswati@gbu.ac.in",
+      email: "asha.pandey@gbu.ac.in",
       phone: "0120-234-4223",
     },
   },

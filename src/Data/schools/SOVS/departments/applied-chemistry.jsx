@@ -35,8 +35,8 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HOD, Applied Chemistry",
-    image: "https://faculty.gbu.ac.in/uploads/photos/comingsoonimg.jpg",
-    name: "Dr. Jaya Maitra",
+    image: "/assets/Faculty/Dr.%20Vinit%20Kumar.png",
+    name: "Dr. Vinit Kumar",
     designation: "Head of Department",
     messageParagraphs: [
       "Greetings!",
@@ -46,9 +46,9 @@ export const departmentLayoutData = {
       "We invite you to explore our academic programs and join our research endeavors.",
     ],
     contact: {
-      name: "Dr. Jaya Maitra",
+      name: "Dr. Vinit Kumar",
       designation: "Head of Department - Applied Chemistry",
-      email: "jayamaitra@gbu.ac.in",
+      email: "vkumar@gbu.ac.in",
       phone: "0120-234-4345",
     },
   },

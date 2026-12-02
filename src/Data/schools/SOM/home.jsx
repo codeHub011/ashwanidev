@@ -291,13 +291,13 @@ export const sectionsConfig = [
         },
         {
           name: "Dr. Ombir Singh",
-          title: "Assistant Professor & HoD",
+          title: "Assistant Professor",
           image:
             "https://faculty.gbu.ac.in/../uploads/photos/660537bbe4320_odahiya.jpg ",
         },
         {
           name: "Dr. Subhojit Banerjee",
-          title: "Assistant Professor & HoD",
+          title: "Assistant Professor",
           image:
             "https://faculty.gbu.ac.in/../uploads/photos/660537d9f2793_subhojit.jpg ",
         },
@@ -333,7 +333,7 @@ export const sectionsConfig = [
         },
         {
           name: "Dr. Naveen Kumar",
-          title: "Assistant Professor",
+          title: "Assistant Professor & HoD",
           image:
             "https://faculty.gbu.ac.in/../uploads/photos/66053761a57c3_naveen.jpg ",
         },

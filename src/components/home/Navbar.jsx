@@ -21,6 +21,12 @@ import SearchableWrapper from "../Searchbar/SearchableWrapper";
 // Navigation configuration data
 const NAVIGATION_CONFIG = [
   {
+    key: "home",
+    label: "Home",
+    icon: Home,
+    directPath: "/",
+  },
+  {
     key: "about",
     label: "About Us",
     icon: User,

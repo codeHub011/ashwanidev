@@ -41,10 +41,10 @@ export const departmentLayoutData = {
     ],
   },
   hodProps: {
-    title: "From the Desk of Dean, SOM",
-    image: "https://faculty.gbu.ac.in/../uploads/photos/6605384ccc2da_induu (1).jpg",
-    name: "Dr. Indu Uprety",
-    designation: "Dean (I/C) & Associate Professor",
+    title: "From the Desk of HOD, SOM",
+    image: "/assets/Faculty/SOM-F0005.jpg",
+    name: "Dr. Naveen Kumar",
+    designation: "Head of Department",
     messageParagraphs: [
       "Welcome to the School of Management (SOM) at Gautam Buddha University.",
       "Our school commenced its first batch of MBA in August 2008 with 120 students and has since grown with an integrated focus on exploring and creating new avenues for young aspirants through strategic collaborations with institutions and enterprises of national and international repute.",
@@ -54,9 +54,9 @@ export const departmentLayoutData = {
       "I invite you to explore our programs and become part of a vibrant community that values curiosity, integrity, and excellence in management education.",
     ],
     contact: {
-      name: "Dr. Indu Uprety",
-      designation: "Dean (I/C), School of Management",
-      email: "indu.uprety@gbu.ac.in",
+      name: "Dr. Naveen Kumar",
+      designation: "Head of Department - Business Management",
+      email: "naveen@gbu.ac.in",
       phone: "0120-2346144",
     },
   },

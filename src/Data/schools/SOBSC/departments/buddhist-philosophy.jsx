@@ -42,8 +42,8 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of Head, Buddhist Philosophy & Ethics",
-    image: "https://faculty.gbu.ac.in/uploads/photos/6820d450b7965_sivasai%20photo.jpg",
-    name: "Dr. Chintala Venkata Sivasai",
+    image: "/assets/Faculty/SOBSC-F0004.jpg",
+    name: "Dr. Gyanaditya Shakya",
     designation: "Head of Department (Assistant Professor)",
     messageParagraphs: [
       "Greetings!",
@@ -51,12 +51,12 @@ export const departmentLayoutData = {
       "Buddhist philosophy offers profound insights into the nature of reality, consciousness, and human experience. Our programs are designed to provide students with a deep understanding of core Buddhist doctrines — the Four Noble Truths, the Eightfold Path, Dependent Origination, the concept of Śūnyatā (emptiness), and the Bodhisattva ideal — while also exploring their relevance to contemporary challenges.",
       "We emphasize both theoretical scholarship and practical application. Our students engage with primary texts in Pali and Sanskrit, participate in meditation retreats, and explore how Buddhist ethical principles can address modern issues such as environmental sustainability, social justice, mental health, and conflict resolution.",
       "With a diverse international student community from over 10 countries, our department provides a unique cross-cultural perspective on Buddhist studies. I invite you to join our academic community and contribute to the ongoing dialogue between ancient wisdom and modern scholarship.",
-      "Dr. Chintala Venkata Sivasai\nHead, Department of Buddhist Philosophy & Ethics",
+      "Dr. Gyanaditya Shakya\nHead, Department of Buddhist Philosophy & Ethics",
     ],
     contact: {
-      name: "Dr. Chintala Venkata Sivasai",
+      name: "Dr. Gyanaditya Shakya",
       designation: "Head of Department",
-      email: "sivasai@gbu.ac.in",
+      email: "gyanaditya@gbu.ac.in",
       phone: "0120-234-9902",
     },
   },
@@ -231,7 +231,7 @@ export const departmentLayoutData = {
   facultyMembers: [
     {
       name: "Dr. Chintala Venkata Sivasai",
-      position: "Assistant Professor (Head)",
+      position: "Assistant Professor",
       specialization: "Buddhist Philosophy, Abhidharma Studies, Buddhist Ethics",
       email: "sivasai@gbu.ac.in",
       achievements: "Ph.D., M.A. Buddhist Studies; Published extensively on Theravāda Abhidharma",

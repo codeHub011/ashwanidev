@@ -30,7 +30,7 @@ export const contactData = {
     {
       name: "Department of Biotechnology",
       role: "Head of Department",
-      hod: "Dr. Rekha Puria",
+      hod: "Dr. Imteyaz Qamar",
       phone: "0120-2344276",
       email: "hod.sobt@gbu.ac.in",
       office: "School of Biotechnology, Gautam Buddha University, Greater Noida",

@@ -35,8 +35,8 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HOD, Electrical Engineering",
-    image: "https://faculty.gbu.ac.in/uploads/photos/660531910b2a4_omveer.singh.jpg",
-    name: "Dr. Omveer Singh",
+    image: "/assets/Faculty/SOE-F0003.jpg",
+    name: "Dr. Mohd. Ahmad Ansari",
     designation: "Head of Department",
     messageParagraphs: [
       "Greetings!",
@@ -46,7 +46,7 @@ export const departmentLayoutData = {
       "I invite you to join us in shaping the future of energy and technology.",
     ],
     contact: {
-      name: "Dr. Omveer Singh",
+      name: "Dr. Mohd. Ahmad Ansari",
       designation: "Head of Department - Electrical Engineering",
       email: "hod.ee@gbu.ac.in",
       phone: "0120-234-9913",

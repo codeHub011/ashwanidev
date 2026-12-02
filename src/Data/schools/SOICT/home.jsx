@@ -340,7 +340,7 @@ export const sectionsConfig = [
         },
         {
           name: "Dr. Arun Solanki",
-          title: "HOD – CSE",
+          title: "Assistant Professor – CSE",
           image:
             "https://faculty.gbu.ac.in/uploads/photos/67c6a617c08be_cropped-arun.jpg",
         },
@@ -379,7 +379,7 @@ export const sectionsConfig = [
         },
         {
           name: "Dr. Rajendra Bahadur Singh",
-          title: "Assistant Professor – CSE",
+          title: "HOD – CSE",
           image:
             "https://faculty.gbu.ac.in/uploads/photos/6613ce13d7538_RBS_PIC.jpeg",
         },
