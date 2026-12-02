@@ -254,10 +254,171 @@ const SEARCH_INDEX = [
   },
   {
     label: "Hostels",
-    keywords: ["hostel", "hostels", "hostel facilities", "accommodation", "rooms", "mess", "dining", "boys hostel", "girls hostel"],
-    path: "/campus-life/hostel-facilities",
+    keywords: ["hostel", "hostels", "hostel facilities", "accommodation", "rooms", "boys hostel", "girls hostel", "married research scholars hostel", "ohms", "office orders", "hostel exemption"],
+    path: "/campus-life/hostels",
     category: "Campus Life",
-    description: "Hostel facilities and accommodation"
+    description: "Girls', boys' and married research scholars' hostels"
+  },
+  {
+    label: "Hostel Officials & Staff",
+    keywords: ["chief warden", "warden", "hostel office", "student affairs", "dsa", "hostel officials", "office staff"],
+    path: "/campus-life/hostels/officials",
+    category: "Campus Life",
+    description: "Chief Wardens, Student Affairs and hostel office staff"
+  },
+  {
+    label: "Student Utilities",
+    keywords: ["dispensary", "shopping complex", "post office", "gym", "bank", "atm", "pnb", "indoor stadium", "student utilities"],
+    path: "/campus-life/hostels/student-utilities",
+    category: "Campus Life",
+    description: "Dispensary, shopping complex, post office, gym, bank and stadium"
+  },
+  {
+    label: "Student Welfare",
+    keywords: ["proctorial board", "chief proctor", "proctor", "sports committee", "student welfare"],
+    path: "/campus-life/hostels/student-welfare",
+    category: "Campus Life",
+    description: "Proctorial Board and Sports Committee"
+  },
+  {
+    label: "Hostel Rules (Do's & Don'ts)",
+    keywords: ["hostel rules", "dos and donts", "do's and don'ts", "discipline", "anti ragging", "hostel timings", "student discipline norms"],
+    path: "/campus-life/hostels/rules",
+    category: "Campus Life",
+    description: "Student discipline norms for hostel residents"
+  },
+  {
+    label: "Hostel Contact Directory",
+    keywords: ["hostel contact", "caretaker", "hostel phone", "gate security", "hostel telephone"],
+    path: "/campus-life/hostels/contact",
+    category: "Campus Life",
+    description: "Caretaker and gate security telephone numbers"
+  },
+  {
+    label: "Sant Ravidas Boys Hostel",
+    keywords: ["sant ravidas", "sant ravidas boys", "sant ravidas boys hostel", "srdbh"],
+    path: "/campus-life/hostels/sant-ravidas-boys-hostel",
+    category: "Campus Life",
+    description: "Boys' hostel"
+  },
+  {
+    label: "Sant Kabir Das Boys Hostel",
+    keywords: ["sant kabir das", "sant kabir das boys", "sant kabir das boys hostel", "skdbh"],
+    path: "/campus-life/hostels/sant-kabir-das-boys-hostel",
+    category: "Campus Life",
+    description: "Boys' hostel"
+  },
+  {
+    label: "Birsa Munda Boys Hostel",
+    keywords: ["birsa munda", "birsa munda boys", "birsa munda boys hostel", "bmbh"],
+    path: "/campus-life/hostels/birsa-munda-boys-hostel",
+    category: "Campus Life",
+    description: "Boys' hostel"
+  },
+  {
+    label: "Ram Sharan Das Boys Hostel",
+    keywords: ["ram sharan das", "ram sharan das boys", "ram sharan das boys hostel", "rsdbh"],
+    path: "/campus-life/hostels/ram-sharan-das-boys-hostel",
+    category: "Campus Life",
+    description: "Boys' hostel"
+  },
+  {
+    label: "Shri Narayan Guru Boys Hostel",
+    keywords: ["shri narayan guru", "shri narayan guru boys", "shri narayan guru boys hostel", "sngbh"],
+    path: "/campus-life/hostels/shri-narayan-guru-boys-hostel",
+    category: "Campus Life",
+    description: "Boys' hostel"
+  },
+  {
+    label: "Tulsidas Boys Hostel",
+    keywords: ["tdbh", "tulsidas", "tulsidas boys", "tulsidas boys hostel"],
+    path: "/campus-life/hostels/tulsidas-boys-hostel",
+    category: "Campus Life",
+    description: "Boys' hostel"
+  },
+  {
+    label: "Guru Ghasi Das Boys Hostel",
+    keywords: ["ggdbh", "guru ghasi das", "guru ghasi das boys", "guru ghasi das boys hostel"],
+    path: "/campus-life/hostels/guru-ghasi-das-boys-hostel",
+    category: "Campus Life",
+    description: "Boys' hostel"
+  },
+  {
+    label: "Malik Mohammad Jaysi Boys Hostel",
+    keywords: ["malik mohammad jaysi", "malik mohammad jaysi boys", "malik mohammad jaysi boys hostel", "mmjbh"],
+    path: "/campus-life/hostels/malik-mohammad-jaysi-boys-hostel",
+    category: "Campus Life",
+    description: "Boys' hostel"
+  },
+  {
+    label: "Munshi Premchand Boys Hostel",
+    keywords: ["mpcbh", "munshi premchand", "munshi premchand boys", "munshi premchand boys hostel"],
+    path: "/campus-life/hostels/munshi-premchand-boys-hostel",
+    category: "Campus Life",
+    description: "Boys' hostel"
+  },
+  {
+    label: "Raheem Boys Hostel",
+    keywords: ["raheem", "raheem boys", "raheem boys hostel", "rbh"],
+    path: "/campus-life/hostels/raheem-boys-hostel",
+    category: "Campus Life",
+    description: "Boys' hostel"
+  },
+  {
+    label: "Maharshi Valmiki Boys Hostel",
+    keywords: ["maharshi valmiki", "maharshi valmiki boys", "maharshi valmiki boys hostel", "mvbh"],
+    path: "/campus-life/hostels/maharshi-valmiki-boys-hostel",
+    category: "Campus Life",
+    description: "Boys' hostel"
+  },
+  {
+    label: "Savitri Bai Phule Girls Hostel",
+    keywords: ["savitri bai phule", "savitri bai phule girls", "savitri bai phule girls hostel", "sbpgh"],
+    path: "/campus-life/hostels/savitri-bai-phule-girls-hostel",
+    category: "Campus Life",
+    description: "Girls' hostel"
+  },
+  {
+    label: "Rani Laxmi Bai Girls Hostel",
+    keywords: ["rani laxmi bai", "rani laxmi bai girls", "rani laxmi bai girls hostel", "rlbgh"],
+    path: "/campus-life/hostels/rani-laxmi-bai-girls-hostel",
+    category: "Campus Life",
+    description: "Girls' hostel"
+  },
+  {
+    label: "Ramabai Ambedkar Girls Hostel",
+    keywords: ["ramabai ambedkar", "ramabai ambedkar girls", "ramabai ambedkar girls hostel", "rbagh"],
+    path: "/campus-life/hostels/ramabai-ambedkar-girls-hostel",
+    category: "Campus Life",
+    description: "Girls' hostel"
+  },
+  {
+    label: "Mahamaya Girls Hostel",
+    keywords: ["mahamaya", "mahamaya girls", "mahamaya girls hostel", "mmgh"],
+    path: "/campus-life/hostels/mahamaya-girls-hostel",
+    category: "Campus Life",
+    description: "Girls' hostel"
+  },
+  {
+    label: "Mahadevi Verma Girls Hostel",
+    keywords: ["mahadevi verma", "mahadevi verma girls", "mahadevi verma girls hostel", "mdvgh"],
+    path: "/campus-life/hostels/mahadevi-verma-girls-hostel",
+    category: "Campus Life",
+    description: "Girls' hostel"
+  },
+  {
+    label: "Ismat Chughtai Girls Hostel",
+    keywords: ["icgh", "ismat chughtai", "ismat chughtai girls", "ismat chughtai girls hostel"],
+    path: "/campus-life/hostels/ismat-chughtai-girls-hostel",
+    category: "Campus Life",
+    description: "Girls' hostel"
+  },
+  {
+    label: "Married Research Scholars Hostel",
+    keywords: ["married research scholars", "married research scholars hostel", "mrsh"],
+    path: "/campus-life/hostels/married-research-scholars-hostel",
+    category: "Campus Life",
+    description: "Hostel for married research scholars"
   },
   {
     label: "Sports & Fitness",

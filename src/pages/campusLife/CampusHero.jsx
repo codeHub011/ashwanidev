@@ -45,11 +45,11 @@ const GBU_HERO_SLIDES = [
     background_image: "/assets/Hostel_Image.webp",
     tagline: "Your Cozy Home Away From Home",
     title: "Premium Residential Hostels",
-    description: "Featuring 18 single-seeded boys' hostels and 6 girls' hostels, fully cooperative multi-cuisine dining, continuous power backup, and modern recreational zones.",
+    description: "11 boys' hostels, 6 girls' hostels and a hostel for married research scholars, with four meals a day, round-the-clock staff and security, and indoor sports courts.",
     button1_text: "Hostel Details",
     button1_url: "#hostel-life",
     button2_text: "OHMS Portal",
-    button2_url: "https://hostels.gbu.ac.in/ohms",
+    button2_url: "https://ohms.gbu.ac.in",
     icon: Hotel
   }
 ];

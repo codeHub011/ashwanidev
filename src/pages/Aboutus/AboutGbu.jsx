@@ -354,7 +354,7 @@ const aboutData = {
     {
       title: "Campus Amenities",
       icon: "Home",
-      link: "/campus-life/hostel-facilities"
+      link: "/campus-life/hostels"
     }
   ]
 

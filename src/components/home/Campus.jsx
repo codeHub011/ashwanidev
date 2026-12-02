@@ -73,7 +73,7 @@ export default function CampusLifeSection() {
         src = '/announcements/news';
         break;
       case 4:
-        src = 'https://hostels.gbu.ac.in/';
+        src = '/campus-life/hostels';
         break;
       default:
         src = '/campus-life/hero';

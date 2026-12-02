@@ -73,7 +73,7 @@ const NAVIGATION_CONFIG = [
     baseRoute: "/campus-life",
     items: [
       { slug: "hero", label: "Overview" },
-      { slug: "hostel-facilities", label: "Hostels" },
+      { slug: "hostels", label: "Hostels" },
       { slug: "library", label: "Library" },
       { slug: "sports-fitness", label: "Sports" },
       { slug: "clubs-societies", label: "Clubs and Societies" },

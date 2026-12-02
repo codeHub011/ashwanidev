@@ -64,7 +64,7 @@ const GBU_SPORTS_FACILITIES = [
     id: 5,
     icon: Shield,
     title: "Central Gymnasium & Fitness Center",
-    image: "https://hostels.gbu.ac.in/images/student-utilities/gym.jpeg",
+    image: "/assets/hostels/utilities/gym.webp",
     type: "Equipped Gym Complex",
     location: "First Floor, Eklavya Indoor Stadium",
     capacity: "100+ Athletes at a time",

@@ -25,7 +25,6 @@ import NewsDetail from "../pages/Announcements/NewsDetail.jsx";
 
 import ContactDirectory from "../pages/directory/ContactDirectory.jsx";
 
-import HostelDining from "../pages/campusLife/HostelDining.jsx";
 
 import SportsCultural from "../pages/campusLife/SportsCultural.jsx";
 import ClubsMain from "../pages/clubs/ClubsMain.jsx";
@@ -107,6 +106,14 @@ const Registrar = lazy(() =>
 const PrivacyPolicy = lazy(() => import("../pages/Legal/PrivacyPolicy.jsx"));
 const TermsOfUse = lazy(() => import("../pages/Legal/TermsOfUse.jsx"));
 const Forms = lazy(() => import("../pages/Forms/Forms.jsx"));
+// Hostels section (replaces the old hostels.gbu.ac.in website)
+const HostelsOverview = lazy(() => import("../pages/campusLife/hostels/HostelsOverview.jsx"));
+const HostelDetail = lazy(() => import("../pages/campusLife/hostels/HostelDetail.jsx"));
+const HostelsOfficials = lazy(() => import("../pages/campusLife/hostels/HostelsOfficials.jsx"));
+const HostelsUtilities = lazy(() => import("../pages/campusLife/hostels/HostelsUtilities.jsx"));
+const HostelsWelfare = lazy(() => import("../pages/campusLife/hostels/HostelsWelfare.jsx"));
+const HostelsRules = lazy(() => import("../pages/campusLife/hostels/HostelsRules.jsx"));
+const HostelsContact = lazy(() => import("../pages/campusLife/hostels/HostelsContact.jsx"));
 
 const FundedProjects = lazy(() =>
   import("../pages/Reasearch/researchhighlights/FundedProjects")
@@ -505,10 +512,15 @@ export default function AppRouter() {
           <Route path="/research/ipr-cell" element={<Ipr />} />
 
           {/* Campus Life Routes */}
-          <Route
-            path="/campus-life/hostel-facilities"
-            element={<HostelDining />}
-          />
+          <Route path="/campus-life/hostels" element={<HostelsOverview />} />
+          <Route path="/campus-life/hostels/officials" element={<HostelsOfficials />} />
+          <Route path="/campus-life/hostels/student-utilities" element={<HostelsUtilities />} />
+          <Route path="/campus-life/hostels/student-welfare" element={<HostelsWelfare />} />
+          <Route path="/campus-life/hostels/rules" element={<HostelsRules />} />
+          <Route path="/campus-life/hostels/contact" element={<HostelsContact />} />
+          <Route path="/campus-life/hostels/:hostelSlug" element={<HostelDetail />} />
+          {/* The old hostel page now lives at /campus-life/hostels */}
+          <Route path="/campus-life/hostel-facilities" element={<Navigate to="/campus-life/hostels" replace />} />
 
           <Route path="/campus-life/hero" element={<Overview />} />
           <Route path="/campus-life/library" element={<Library />} />

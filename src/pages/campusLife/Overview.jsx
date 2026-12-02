@@ -2,7 +2,7 @@ import React from 'react';
 import CampusHero from './CampusHero';
 import CampusStats from './CampusStats';
 import LifeAtCampus from './LifeAtCampus';
-import HostelDining from "./HostelDining";
+import HostelLife from "./HostelLife";
 import VirtualTour from "./VirtualTour";
 import Header from "./Header";
 import ClubsCouncils from './ClubsCouncils';
@@ -20,7 +20,7 @@ const Overview = () => {
       <VirtualTour/>
       <CampusStats />
       <LifeAtCampus />
-      <HostelDining/>
+      <HostelLife />
       <Library/>
       <SportsCultural/>
       </main>
