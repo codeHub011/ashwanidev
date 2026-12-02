@@ -35,8 +35,8 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "Welcome message!",
-    image: "https://faculty.gbu.ac.in/../uploads/photos/686a60e0a5742_ps.jpg",
-    name: "Dr. Pratiksha Saxena",
+    image: "/assets/Faculty/Dipti.jpg",
+    name: "Dr. Dipti Singh",
     designation: "Head of Department, Ph.D.",
     messageParagraphs: [
       "The Department of Applied Mathematics at Gautam Buddha University is located in The School of Vocational Studies and Applied Sciences. It was established at the beginning of the university. The department reflects the university’s objective of excellence in teaching and research. In the pursuit of excellence, it aims to be consistent and oriented. It has grown into one of the country's premier Mathematical Sciences departments, delivering outstanding teaching and research. In addition, research is conducted in interdisciplinary areas of science and technology, contributing to the university's vibrant academic ambience.",
@@ -44,9 +44,9 @@ export const departmentLayoutData = {
       "The Department of Applied Mathematics has prioritised high-quality research and education since its founding. The department's faculty has always maintained strong research standards. The department's faculty have authored many textbooks and research monographs. The department's faculty have made significant contributions to research. Through many academic initiatives, the department maintains a very active academic climate. Visitors come to the department on a regular basis, resulting in collaborative research, interactions, and seminars.",
     ],
     contact: {
-      name: "Dr. Pratiksha Saxena",
+      name: "Dr. Dipti Singh",
       designation: "Head of Department - Applied Mathematics",
-      email: "pratiksha@gbu.ac.in",
+      email: "dipti@gbu.ac.in",
       phone: "0120-2344353",
     },
   },

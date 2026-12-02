@@ -38,8 +38,8 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HOD, CSE",
-    image: "/assets/schools/Arun_Solanki.jpeg",
-    name: "Dr. Arun Solanki",
+    image: "https://web.onlinegbu.com/uploads/images/faculty/1793446580891-87e426b4-rajen-pic.jpeg",
+    name: "Dr. Rajendra Bahadur Singh",
     designation: "Head of Department",
     messageParagraphs: [
       "Welcome to the Department of Computer Science and Engineering! CSE continues to be at the forefront of innovation, shaping almost every discipline through technologies such as Artificial Intelligence, cloud computing, big data analytics, cybersecurity, smart systems, and social networks. Our department provides students with opportunities to explore emerging technologies and build skills for fast-growing career fields.",
@@ -47,9 +47,9 @@ export const departmentLayoutData = {
       "At the Department of Computer Science and Engineering, we strive to create an environment that encourages learning, exploration, and innovation while preparing students to meet the evolving demands of academia and industry.",
     ],
     contact: {
-      name: "Dr. Arun Solanki",
+      name: "Dr. Rajendra Bahadur Singh",
       designation: "Head of Department - CSE",
-      email: "arunk@gbu.ac.in",
+      email: "rajendra@gbu.ac.in",
       phone: "0120-2346080 (Ext.6080)",
     },
   },

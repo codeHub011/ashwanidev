@@ -34,17 +34,17 @@ export const contactData = {
   departments: [
     {
       name: "Department Of Computer Science and Engineering",
-      hod: "Dr. Arun Solanki",
+      hod: "Dr. Rajendra Bahadur Singh",
       role: "Head of Department",
       phone: "0120-234 6083",
-      email: "asolanki@gbu.ac.in",
+      email: "rajendra@gbu.ac.in",
       office:
         "School of ICT, Gautam Buddha University\nGreater Noida, Uttar Pradesh (201312,)",
       color: "from-blue-600 to-indigo-600",
     },
     {
       name: "Department of Electronics and Communication Engineering",
-      hod: "Dr. Vidushi Sharma",
+      hod: "Dr. Priyanka Goyal",
       role: "Head of Department",
       phone: "0120-234 6087",
       email: "",

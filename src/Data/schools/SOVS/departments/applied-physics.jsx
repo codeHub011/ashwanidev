@@ -35,16 +35,16 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "Message from Head, Applied Physics",
-    image: "https://faculty.gbu.ac.in/../uploads/photos/68e21a221fdd9_mausumi.jpeg",
-    name: "Dr. Mausumi Pohit",
+    image: "https://web.onlinegbu.com/uploads/images/faculty/1794655780865-55537693-venus-2026.webp",
+    name: "Dr. Venus Dillu",
     designation: "Head of Department, Applied Physics",
     messageParagraphs: [
       "At the Department of Physics, Gautam Buddha University, we strive to be a beacon of innovation, exploration, and academic excellence. Our programs are thoughtfully designed to inspire curious minds and nurture future-ready scientists, offering undergraduate, postgraduate, and doctoral courses that seamlessly combine theoretical rigor with hands-on experience. Our department is proud to have a team of passionate educators and world-class researchers who guide students in their academic and research journeys. Equipped with state-of-the-art laboratories and modern facilities, we provide a stimulating environment where ideas come to life and meaningful discoveries are made. Through our research initiatives and collaborations with global institutions and industries, we are committed to addressing real-world challenges and contributing to global scientific progress. Whether you are a student eager to unlock your potential, a researcher seeking collaboration, or someone captivated by the wonders of physics, we invite you to join our vibrant and inclusive community. Together, let us explore, innovate, and shape the future of science and technology.",
     ],
     contact: {
-      name: "Dr. Mausumi Pohit",
+      name: "Dr. Venus Dillu",
       designation: "Head of Department - Applied Physics",
-      email: "mausumi.pohit@gbu.ac.in",
+      email: "venus_d@gbu.ac.in",
       phone: "0120-2344341",
     },
   },

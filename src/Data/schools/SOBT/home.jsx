@@ -331,7 +331,7 @@ With state-of-the-art laboratories and a curriculum aligned with the needs of va
         },
         {
           name: "Dr. Rekha Puria",
-          title: "Assistant Professor and HoD",
+          title: "Assistant Professor",
           image:
             "https://faculty.gbu.ac.in/uploads/photos/67c63940b5c8a_RP%20Pic.jpeg",
         },

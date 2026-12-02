@@ -38,8 +38,8 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HOD, Economics, Planning & Development",
-    image: "https://faculty.gbu.ac.in/uploads/photos/66053a6265876_roopali.jpg",
-    name: "Dr. Roopali Srivastava",
+    image: "/assets/Faculty/Dr.%20Ombir%20Singh.jpg",
+    name: "Dr. Ombir Singh",
     designation: "Head of Department",
     messageParagraphs: [
       "Greetings!",
@@ -50,9 +50,9 @@ export const departmentLayoutData = {
       "We invite you to join us in exploring the fascinating world of economics and developing the skills needed to address the economic challenges of our time.",
     ],
     contact: {
-      name: "Dr. Roopali Srivastava",
+      name: "Dr. Ombir Singh",
       designation: "Head of Department - Economics, Planning & Development",
-      email: "roopali.srivastava@gbu.ac.in",
+      email: "ombir.singh@gbu.ac.in",
       phone: "0120-234-9901",
     },
   },
@@ -151,7 +151,7 @@ export const departmentLayoutData = {
   facultyMembers: [
     {
       name: "Dr. Roopali Srivastava",
-      position: "Assistant Professor and HoD",
+      position: "Assistant Professor",
       specialization: "Development Economics, Indian Economy, Public Finance",
       email: "roopali.srivastava@gbu.ac.in",
       achievements: "Ph.D: Economics",

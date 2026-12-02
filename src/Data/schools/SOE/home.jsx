@@ -536,7 +536,7 @@ As an academic community, the school is committed to the belief that expanding o
         },
         {
           name: "Dr. Omveer Singh",
-          title: "Assistant Professor and HoD – Electrical Engineering",
+          title: "Assistant Professor – Electrical Engineering",
           image:
             "https://faculty.gbu.ac.in/uploads/photos/660531910b2a4_omveer.singh.jpg",
         },
@@ -548,7 +548,7 @@ As an academic community, the school is committed to the belief that expanding o
         },
         {
           name: "Dr. Mohd. Ahmad Ansari",
-          title: "Assistant Professor – Electrical Engineering",
+          title: "Assistant Professor and HoD – Electrical Engineering",
           image:
             "https://faculty.gbu.ac.in/uploads/photos/67c5f0df429ce_Dr.M.A.Ansari%20School%20of%20Engineering_GBU2.JPG",
         },
@@ -641,13 +641,13 @@ As an academic community, the school is committed to the belief that expanding o
         },
         {
           name: "Dr. Harishchandra Thakur",
-          title: "Assistant Professor and HoD – Mechanical Engineering",
+          title: "Assistant Professor – Mechanical Engineering",
           image:
             "https://faculty.gbu.ac.in/uploads/photos/6605311bb0f06_harish.jpg",
         },
         {
           name: "Dr. Satpal Sharma",
-          title: "Assistant Professor – Mechanical Engineering",
+          title: "Assistant Professor and HoD – Mechanical Engineering",
           image:
             "https://faculty.gbu.ac.in/uploads/photos/6605306fd622f_satpal.jpg",
         },

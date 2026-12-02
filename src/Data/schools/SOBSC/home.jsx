@@ -222,7 +222,7 @@ export const sectionsConfig = [
         },
         {
           name: "Dr. Chintala Venkata Sivasai",
-          title: "Assistant Professor (Head)",
+          title: "Assistant Professor",
           image: "https://faculty.gbu.ac.in/uploads/photos/6820d450b7965_sivasai%20photo.jpg",
         },
         {
@@ -237,7 +237,7 @@ export const sectionsConfig = [
         },
         {
           name: "Dr. Gyanaditya Shakya",
-          title: "Assistant Professor",
+          title: "Assistant Professor (Head)",
           image: "https://ui-avatars.com/api/?name=Gyanaditya+Shakya",
         },
         {

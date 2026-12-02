@@ -38,8 +38,8 @@ export const departmentLayoutData = {
     },
     hodProps: {
         title: "From the Desk of HOD, Biotechnology",
-        image: "https://faculty.gbu.ac.in/uploads/photos/67c63940b5c8a_RP%20Pic.jpeg",
-        name: "Dr. Rekha Puria",
+        image: "https://web.onlinegbu.com/uploads/images/faculty/1793469882290-af6cfcce-whatsapp-image-2026-10-31-at-11-34-21-pm.webp",
+        name: "Dr. Imteyaz Qamar",
         designation: "Head of Department",
         messageParagraphs: [
             "Greetings!",
@@ -49,9 +49,9 @@ export const departmentLayoutData = {
             "Our graduates have successfully placed in leading pharmaceutical companies, research organizations, and academic institutions. We strive to create professionals who are not only technically competent but also socially responsible.",
         ],
         contact: {
-            name: "Dr. Rekha Puria",
+            name: "Dr. Imteyaz Qamar",
             designation: "Head of Department - Biotechnology",
-            email: "rekha.puria@gbu.ac.in",
+            email: "imteyazqamar@gbu.ac.in",
             phone: "0120-234-9901",
         },
     },
@@ -237,7 +237,7 @@ export const departmentLayoutData = {
         },
         {
             name: "Dr. Rekha Puria",
-            position: "Assistant Professor and HoD",
+            position: "Assistant Professor",
             specialization: "Yeast Biology, Gene Regulation, Stress Response",
             email: "rekha.puria@gbu.ac.in",
             achievements: "Ph.D: Biotechnology",

@@ -35,8 +35,8 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HOD, Mechanical Engineering",
-    image: "https://faculty.gbu.ac.in/uploads/photos/6605311bb0f06_harish.jpg",
-    name: "Dr. Harishchandra Thakur",
+    image: "/assets/Faculty/SOE-F0001.jpg",
+    name: "Dr. Satpal Sharma",
     designation: "Head of Department",
     messageParagraphs: [
       "Greetings!",
@@ -46,7 +46,7 @@ export const departmentLayoutData = {
       "I invite you to explore our programs and be part of this journey of engineering excellence.",
     ],
     contact: {
-      name: "Dr. Harishchandra Thakur",
+      name: "Dr. Satpal Sharma",
       designation: "Head of Department - Mechanical Engineering",
       email: "hod.mech@gbu.ac.in",
       phone: "0120-234-9911",

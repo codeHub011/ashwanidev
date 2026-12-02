@@ -531,30 +531,30 @@ export const sectionsConfig = [
         },
         {
           name: "Dr. Vinit Kumar",
-          title: "Associate Professor",
+          title: "Associate Professor and HoD",
           image:
             "https://faculty.gbu.ac.in/../uploads/photos/691c632735770_Dr. Vinit.png",
         },
         {
           name: "Dr. Bhaswati Banerjee",
-          title: "Assistant Professor and HoD",
+          title: "Assistant Professor",
           image: "https://faculty.gbu.ac.in/uploads/photos/comingsoonimg.jpg",
         },
         {
           name: "Dr. Mausumi Pohit",
-          title: "Assistant Professor and HoD",
+          title: "Assistant Professor",
           image:
             "https://faculty.gbu.ac.in/../uploads/photos/66053438d5edf_mausumi.jpg",
         },
         {
           name: "Dr. Pratiksha Saxena",
-          title: "Assistant Professor and HoD",
+          title: "Assistant Professor",
           image:
             "https://faculty.gbu.ac.in/../uploads/photos/660533001af1f_pratiksha.jpg",
         },
         {
           name: "Dr. Rajesh Kumar Gupta",
-          title: "Assistant Professor and HoD",
+          title: "Assistant Professor",
           image:
             "https://faculty.gbu.ac.in/../uploads/photos/660533b4b11ee_rajesh.jpg",
         },
@@ -583,7 +583,7 @@ export const sectionsConfig = [
         },
         {
           name: "Dr. Asha Pandey",
-          title: "Assistant Professor",
+          title: "Assistant Professor and HoD",
           image:
             "https://faculty.gbu.ac.in/../uploads/photos/67c487340ef66_WhatsApp Image 2025-02-28 at 3.43.14 PM.jpeg",
         },
@@ -607,7 +607,7 @@ export const sectionsConfig = [
         },
         {
           name: "Dr. Dipti Singh",
-          title: "Assistant Professor",
+          title: "Assistant Professor and HoD",
           image:
             "https://faculty.gbu.ac.in/../uploads/photos/6605340210c8b_dipti.jpg",
         },
@@ -659,7 +659,7 @@ export const sectionsConfig = [
         },
         {
           name: "Dr. Venus Dillu",
-          title: "Assistant Professor",
+          title: "Assistant Professor and HoD",
           image:
             "https://faculty.gbu.ac.in/../uploads/photos/67c54f9461b79_Venus Dillu GBU.jpg",
         },

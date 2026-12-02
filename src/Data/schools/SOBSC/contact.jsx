@@ -31,10 +31,10 @@ export const contactData = {
   departments: [
     {
       name: "Buddhist Philosophy & Ethics",
-      hod: "Dr. Chintala Venkata Sivasai",
+      hod: "Dr. Gyanaditya Shakya",
       phone: "0120-234-9902",
       email: "buddhist.philosophy@gbu.ac.in",
-      hodEmail: "sivasai@gbu.ac.in",
+      hodEmail: "gyanaditya@gbu.ac.in",
       office: "Room 101, Academic Block C",
       color: "from-yellow-500 to-orange-600",
     },
