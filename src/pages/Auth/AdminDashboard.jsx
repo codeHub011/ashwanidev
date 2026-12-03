@@ -153,6 +153,7 @@ import AnnouncementManager from "../../components/announcement/AnnouncementManag
 import ClubManager from "../../components/clubs/manage/ClubManager";
 import SchoolHomeEditor from "../../components/schoolHome/SchoolHomeEditor";
 import VisitorsManager from "../../components/visitors/VisitorsManager";
+import CampusClubsManager from "../../components/campusClubs/CampusClubsManager";
 import { VISITORS_KEY, VISITORS_SCHOOL_CODE } from "../../components/visitors/visitorsModel";
 import ApprovalQueue from "../../components/announcement/ApprovalQueue";
 import { listPendingAnnouncements } from "../../services/announcementsAdminService";
@@ -447,6 +448,7 @@ const tabs = [
   { id: "itcell", label: "IT Cell Management", icon: Cpu },
   { id: "ticker-notices", label: "Ticker Notices", icon: Zap },
   { id: "visitors", label: "Distinguished Visitors", icon: Award },
+  { id: "campus-clubs", label: "Campus Clubs", icon: Users },
   { id: "emailSystem", label: "Email System", icon: Mail },
   { id: "subscribers", label: "Subscribers", icon: Users },
   { id: "analytics", label: "Analytics", icon: BarChart3 },
@@ -8184,6 +8186,7 @@ const AdminDashboard = () => {
                 {isSchoolsLoading ? "Loading..." : "The university record (GBU) was not found. Reload the page to try again."}
               </div>
             ))}
+          {activeTab === "campus-clubs" && <CampusClubsManager onMessage={setMessage} />}
           {activeTab === "emailSystem" && renderEmailSystemTab()}
           {activeTab === "subscribers" && <SubscribersTab />}
           {activeTab === "analytics" && <AnalyticsTab />}

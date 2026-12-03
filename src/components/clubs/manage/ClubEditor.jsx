@@ -50,7 +50,7 @@ const STEPS = [
   { id: "reports", label: "Reports", icon: FileText },
   { id: "contact", label: "Contact & Links", icon: Link2 },
 ];
-const STEP_OF_ERROR = { name: "basics", description: "about", events: "events", reports: "reports" };
+const STEP_OF_ERROR = { name: "basics", schoolCode: "basics", description: "about", events: "events", reports: "reports" };
 const MAX_PHOTOS = 30;
 const newId = (prefix) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
@@ -92,11 +92,18 @@ const EmptyBlock = ({ icon, text, action }) => (
   </div>
 );
 
-const ClubEditor = ({ initialClub, isNew, schoolCode, saving, onCancel, onSave }) => {
+/*
+ * ownerSchools: only for the university's own clubs (Admin > Campus Clubs). When given,
+ * the form also asks whether the club is the university's or a school's ({ code, name } list).
+ */
+const ClubEditor = ({ initialClub, isNew, schoolCode, ownerSchools, saving, onCancel, onSave }) => {
   // Members get an id while editing so their cards keep their place when reordered.
   const [initial] = useState(() => {
     const club = normalizeClub(initialClub);
-    return { ...club, team: { ...club.team, members: club.team.members.map((member) => ({ ...member, id: newId("member") })) } };
+    const owner = ownerSchools
+      ? { level: initialClub?.level === "school" ? "school" : "university", schoolCode: initialClub?.schoolCode || "" }
+      : {};
+    return { ...club, ...owner, team: { ...club.team, members: club.team.members.map((member) => ({ ...member, id: newId("member") })) } };
   });
   const [form, setForm] = useState(initial);
   const initialJson = useMemo(() => JSON.stringify(initial), [initial]);
@@ -147,6 +154,7 @@ const ClubEditor = ({ initialClub, isNew, schoolCode, saving, onCancel, onSave }
 
   const save = async () => {
     const found = validateClub(form);
+    if (ownerSchools && form.level === "school" && !form.schoolCode) found.schoolCode = "Choose the school this club belongs to";
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
@@ -237,6 +245,39 @@ const ClubEditor = ({ initialClub, isNew, schoolCode, saving, onCancel, onSave }
             ))}
           </select>
         </Field>
+        {ownerSchools && (
+          <div>
+            <span className="mb-1.5 block text-sm font-medium text-slate-700">Club of</span>
+            <div className="flex gap-1 rounded-xl bg-slate-100 p-1">
+              {[
+                ["university", "University"],
+                ["school", "School"],
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => set("level", value)}
+                  aria-pressed={form.level === value}
+                  className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${form.level === value ? "bg-white text-sky-700 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {ownerSchools && form.level === "school" && (
+          <Field label="School" required error={errors.schoolCode} hint="Its code is shown as the tag on the club card.">
+            <select className={inputClass} value={form.schoolCode} onChange={(e) => set("schoolCode", e.target.value)}>
+              <option value="">Select school</option>
+              {ownerSchools.map((school) => (
+                <option key={school.code} value={school.code}>
+                  {school.code} – {school.name}
+                </option>
+              ))}
+            </select>
+          </Field>
+        )}
         <Field label="Founded in (year)">
           <input className={inputClass} inputMode="numeric" maxLength={4} value={form.foundedYear} onChange={(e) => set("foundedYear", e.target.value.replace(/[^0-9]/g, ""))} placeholder="e.g. 2019" />
         </Field>
@@ -252,7 +293,7 @@ const ClubEditor = ({ initialClub, isNew, schoolCode, saving, onCancel, onSave }
             onClick={() => set("isActive", !form.isActive)}
             className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm transition ${form.isActive ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-slate-200 bg-slate-50 text-slate-600"}`}
           >
-            <span className="font-medium">{form.isActive ? "Shown on the school page" : "Hidden from the website"}</span>
+            <span className="font-medium">{form.isActive ? (ownerSchools ? "Shown on the Clubs & Societies page" : "Shown on the school page") : "Hidden from the website"}</span>
             <span className={`relative h-6 w-11 shrink-0 rounded-full transition ${form.isActive ? "bg-emerald-500" : "bg-slate-300"}`}>
               <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${form.isActive ? "left-[22px]" : "left-0.5"}`} />
             </span>

@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, SearchX } from "lucide-react";
 import SearchableWrapper from "../../components/Searchbar/SearchableWrapper";
 import { getSchoolByCode, listSchools } from "../../services/schoolsService";
-import { clubsData } from "../../components/clubs/data/clubsData";
+import { fetchCampusClubs } from "../../services/campusClubsService";
 import { OFFICE_BEARERS, clubId, hasGuidelines, isClubVisible, normalizeClub } from "../../components/clubs/clubModel";
 import { CONTAINER, hasContact } from "../../components/clubs/clubUi";
 import ClubHeader from "../../components/clubs/detail/ClubHeader";
@@ -23,7 +23,7 @@ const findClub = (clubs, id) => (Array.isArray(clubs) ? clubs.find((club) => clu
 /*
  * Where a club comes from:
  *  - with ?school=CODE: that school's clubs, managed from the School and Admin dashboards;
- *  - without it: the university-level clubs, then every school's clubs.
+ *  - without it: the Clubs & Societies page's clubs (Admin > Campus Clubs), then every school's clubs.
  * A club that is hidden or deleted in the dashboard has no page.
  */
 const loadClub = async (id, schoolCode) => {
@@ -34,7 +34,7 @@ const loadClub = async (id, schoolCode) => {
     return stored ? { club: stored, school: { code, name: school?.name || code } } : null;
   }
 
-  const universityClub = findClub(clubsData, id);
+  const universityClub = findClub(await fetchCampusClubs().catch(() => []), id);
   if (universityClub) return { club: universityClub, school: null };
 
   const schools = await listSchools().catch(() => []);
