@@ -49,8 +49,8 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HOD, IT",
-    image: "/assets/Faculty/SOICT-F0007.png",
-    name: "Dr. Neeta Singh",
+    image: "/assets/Faculty/Dr. Akash Kumar.jpg",
+    name: "Dr. Akash Kumar",
     designation: "Head of Department",
     messageParagraphs: [
       "Information Technology is one of the fastest-growing fields and has become a strategic function across organizations and every aspect of modern life. The Department offers undergraduate programs including B.Tech. in Information Technology and BCA, postgraduate programs including M.C.A. with specializations in Data Science and Artificial Intelligence, and M.Tech. programs in Information Technology and Information and Cyberwarfare. The Department also offers Ph.D. programs, with opportunities for full-time and working professionals in areas aligned with the research expertise of our faculty.",

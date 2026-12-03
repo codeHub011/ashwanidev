@@ -35,7 +35,7 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HOD, Public Administration & Governance",
-    image: "https://faculty.gbu.ac.in/uploads/photos/comingsoonimg.jpg",
+    image: "/assets/Faculty/SOHSS-F0004.png",
     name: "Dr. Vivek Kumar Mishra",
     designation: "Head of Department",
     messageParagraphs: [

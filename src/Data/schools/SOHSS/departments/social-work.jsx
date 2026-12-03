@@ -35,7 +35,7 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HOD, Social Work",
-    image: "https://faculty.gbu.ac.in/uploads/photos/comingsoonimg.jpg",
+    image: "/assets/Faculty/Dr.%20Rahul%20Kapoor.jpg",
     name: "Dr. Rahul Kapoor",
     designation: "Head of Department",
     messageParagraphs: [
