@@ -35,7 +35,7 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HOD, Sociology",
-    image: "https://faculty.gbu.ac.in/uploads/photos/comingsoonimg.jpg",
+    image: "/assets/Faculty/Prof.%20Madhav%20Govind.jpg",
     name: "Prof. Madhav Govind",
     designation: "Dean & Professor, Head of Department",
     messageParagraphs: [

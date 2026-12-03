@@ -38,7 +38,7 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HoD, School of Law",
-    image: "https://faculty.gbu.ac.in/uploads/photos/default_male.png",
+    image: "/assets/Faculty/SOL-F0010.jpg",
     name: "Dr. Santosh Kumar Tiwari",
     designation: "Head of Department",
     messageParagraphs: [

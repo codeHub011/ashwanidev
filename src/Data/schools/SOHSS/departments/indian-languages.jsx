@@ -38,7 +38,7 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of HOD, Indian Languages & Literature",
-    image: "https://faculty.gbu.ac.in/uploads/photos/comingsoonimg.jpg",
+    image: "/assets/Faculty/SOHSS-F0013.jpg",
     name: "Dr. Diwakar Garwa",
     designation: "Head of Department",
     messageParagraphs: [

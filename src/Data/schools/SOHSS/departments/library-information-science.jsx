@@ -35,7 +35,7 @@ export const departmentLayoutData = {
   },
   hodProps: {
     title: "From the Desk of Coordinator, Library & Information Science",
-    image: "https://faculty.gbu.ac.in/uploads/photos/comingsoonimg.jpg",
+    image: "/assets/Faculty/SOHSS-F0002.jpeg",
     name: "Dr. Vinod Kumar Shanwal",
     designation: "Coordinator",
     messageParagraphs: [
