@@ -67,11 +67,7 @@ const Primarynavbar = () => {
               <User size={14} /> Student Portal
             </a>
             <a href="/login" className="flex items-center gap-1 hover:underline">
-              <LogIn size={14} /> Faculty Login
-            </a>
-
-            <a href="/login" className="flex items-center gap-1 hover:underline">
-              <LogIn size={14} /> Admin Login
+              <LogIn size={14} /> Employee Login
             </a>
             <a href="/contactDirectory" className="flex items-center gap-1 hover:underline">
               <Map size={14} /> Directory
