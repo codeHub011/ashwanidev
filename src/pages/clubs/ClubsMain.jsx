@@ -11,7 +11,10 @@ import {
   Award,
   Sparkles,
 } from "lucide-react";
-import { clubsData } from "../../components/clubs/data/clubsData";
+import { fetchCampusClubs } from "../../services/campusClubsService";
+import { listSchools } from "../../services/schoolsService";
+import { normalizeClub } from "../../components/clubs/clubModel";
+import { FILTER_CATEGORIES, clubBannerSrc, clubOwnerLabel, schoolClubsFrom } from "../../components/campusClubs/campusClubsModel";
 import HeroBanner from "../../components/HeroBanner";
 import StatsCard from "../../components/StatsCard";
 import SearchableWrapper from "../../components/Searchbar/SearchableWrapper";
@@ -60,12 +63,28 @@ const collegeClubs = [
 const ClubsMain = () => {
   const [schoolClubs, setSchoolClubs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("All");
 
+  // Admin Dashboard > Campus Clubs, followed by every school's own clubs (School Dashboard > Clubs).
   useEffect(() => {
-    setSchoolClubs(clubsData);
-    setLoading(false);
+    let cancelled = false;
+    Promise.allSettled([fetchCampusClubs(), listSchools()]).then(([campus, schools]) => {
+      if (cancelled) return;
+      const clubs = [
+        ...(campus.status === "fulfilled" ? campus.value : []),
+        ...(schools.status === "fulfilled" ? schoolClubsFrom(schools.value) : []),
+      ].map((club) => ({ ...normalizeClub(club), level: club.level, schoolCode: club.schoolCode, fromSchool: !!club.fromSchool }));
+      setSchoolClubs(clubs);
+      setLoadFailed(campus.status === "rejected" && schools.status === "rejected");
+      setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
+  const filterCategories = ["All", ...new Set([...FILTER_CATEGORIES, ...schoolClubs.map((club) => club.category)])];
 
   const getCategoryColor = (category) => {
     switch (category) {
@@ -222,7 +241,7 @@ const ClubsMain = () => {
 
             {/* Filter Bar */}
             <div className="flex flex-wrap justify-center items-center gap-2 mb-10 bg-white p-2 rounded-2xl border border-slate-100 shadow-sm max-w-4xl mx-auto">
-              {["All", "Cultural", "Technical", "Literary", "Environmental", "Wellness", "Sports", "Social", "Media"].map((cat) => (
+              {filterCategories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
@@ -244,14 +263,16 @@ const ClubsMain = () => {
               </div>
             ) : filteredSchoolClubs.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filteredSchoolClubs.map((club) => (
-                  <div
-                    key={club.id}
+                {filteredSchoolClubs.map((club, index) => (
+                  <Link
+                    key={`${club.fromSchool ? club.schoolCode : "campus"}-${club.id}-${index}`}
+                    // A school's own club opens with ?school=CODE, as on the school page.
+                    to={`/club/${encodeURIComponent(club.id)}${club.fromSchool ? `?school=${encodeURIComponent(club.schoolCode)}` : ""}`}
                     className="group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between"
                   >
                     <div className="relative h-48 overflow-hidden">
                       <img
-                        src={club.banner || "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800"}
+                        src={clubBannerSrc(club.banner)}
                         alt={club.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
@@ -260,11 +281,9 @@ const ClubsMain = () => {
                           {club.category}
                         </span>
                       </div>
-                      {club.schoolCode && (
-                        <div className="absolute top-4 right-4 bg-slate-900/80 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] font-bold text-white uppercase tracking-wider">
-                          {club.schoolCode}
-                        </div>
-                      )}
+                      <div className="absolute top-4 right-4 bg-slate-900/80 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] font-bold text-white uppercase tracking-wider">
+                        {clubOwnerLabel(club)}
+                      </div>
                     </div>
 
                     <div className="p-6 flex-1 flex flex-col justify-between">
@@ -279,12 +298,14 @@ const ClubsMain = () => {
                       </div>
 
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             ) : (
               <div className="text-center py-20 bg-white rounded-2xl border border-slate-100 shadow-sm">
-                <p className="text-slate-400 font-medium">No clubs found in this category.</p>
+                <p className="text-slate-400 font-medium">
+                  {loadFailed ? "Clubs could not be loaded. Please try again later." : "No clubs found in this category."}
+                </p>
               </div>
             )}
           </div>

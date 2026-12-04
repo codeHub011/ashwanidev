@@ -22,8 +22,10 @@ const iconAction =
 /**
  * Club management for one school, shared by the School and Admin dashboards.
  * onSaveClubs(nextClubs) stores the whole list and resolves to false when the save failed.
+ * ownerSchools: only for the university's own clubs (Admin > Campus Clubs); each club is
+ * then tagged as the university's or a school's, see ClubEditor.
  */
-const ClubManager = ({ clubs = [], schoolCode, onSaveClubs, onMessage }) => {
+const ClubManager = ({ clubs = [], schoolCode, ownerSchools, onSaveClubs, onMessage }) => {
   const [editor, setEditor] = useState(null); // { index: number | null, club }
   const [saving, setSaving] = useState(false);
   const [busyId, setBusyId] = useState(null);
@@ -58,7 +60,8 @@ const ClubManager = ({ clubs = [], schoolCode, onSaveClubs, onMessage }) => {
     const isNew = editor.index === null;
     // An existing club keeps its id, so links to its page keep working after a rename.
     const id = isNew ? uniqueClubId(form.name, clubs) : clubId(clubs[editor.index]) || uniqueClubId(form.name, clubs);
-    const prepared = prepareClubForSave({ ...form, id });
+    const owner = ownerSchools ? { level: form.level, schoolCode: form.level === "school" ? form.schoolCode : "" } : {};
+    const prepared = { ...prepareClubForSave({ ...form, id }), ...owner };
     const next = isNew ? [...clubs, prepared] : clubs.map((club, index) => (index === editor.index ? prepared : club));
     setSaving(true);
     const ok = await persist(next, isNew ? `"${prepared.name}" was created.` : `"${prepared.name}" was saved.`);
@@ -81,7 +84,8 @@ const ClubManager = ({ clubs = [], schoolCode, onSaveClubs, onMessage }) => {
     if (ok) setPendingDelete(null);
   };
 
-  const pageUrl = (club) => `/club/${encodeURIComponent(club.id)}?school=${encodeURIComponent(schoolCode || "")}`;
+  const pageUrl = (club) =>
+    ownerSchools ? `/club/${encodeURIComponent(club.id)}` : `/club/${encodeURIComponent(club.id)}?school=${encodeURIComponent(schoolCode || "")}`;
 
   return (
     <div className="space-y-5">
@@ -167,6 +171,11 @@ const ClubManager = ({ clubs = [], schoolCode, onSaveClubs, onMessage }) => {
                     {club.isActive ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
                     {club.isActive ? "On website" : "Hidden"}
                   </span>
+                  {ownerSchools && (
+                    <span className="absolute left-3 top-3 rounded-md bg-slate-900/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                      {row.raw.level === "school" && row.raw.schoolCode ? row.raw.schoolCode : "University"}
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex flex-1 flex-col px-5 pb-5">
@@ -249,6 +258,7 @@ const ClubManager = ({ clubs = [], schoolCode, onSaveClubs, onMessage }) => {
           initialClub={editor.club}
           isNew={editor.index === null}
           schoolCode={schoolCode}
+          ownerSchools={ownerSchools}
           saving={saving}
           onCancel={() => setEditor(null)}
           onSave={saveClub}
